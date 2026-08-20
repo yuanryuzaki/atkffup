@@ -1,0 +1,751 @@
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Role`.`id` FROM `main`.`Role` WHERE (`main`.`Role`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`Role` (`id`, `name`, `displayName`, `description`, `createdAt`, `updatedAt`) VALUES (?,?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`Role`.`id`, `main`.`Role`.`name`, `main`.`Role`.`displayName`, `main`.`Role`.`description`, `main`.`Role`.`createdAt`, `main`.`Role`.`updatedAt` FROM `main`.`Role` WHERE `main`.`Role`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Role`.`id` FROM `main`.`Role` WHERE (`main`.`Role`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`Role` (`id`, `name`, `displayName`, `description`, `createdAt`, `updatedAt`) VALUES (?,?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`Role`.`id`, `main`.`Role`.`name`, `main`.`Role`.`displayName`, `main`.`Role`.`description`, `main`.`Role`.`createdAt`, `main`.`Role`.`updatedAt` FROM `main`.`Role` WHERE `main`.`Role`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Role`.`id` FROM `main`.`Role` WHERE (`main`.`Role`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`Role` (`id`, `name`, `displayName`, `description`, `createdAt`, `updatedAt`) VALUES (?,?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`Role`.`id`, `main`.`Role`.`name`, `main`.`Role`.`displayName`, `main`.`Role`.`description`, `main`.`Role`.`createdAt`, `main`.`Role`.`updatedAt` FROM `main`.`Role` WHERE `main`.`Role`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Permission`.`id` FROM `main`.`Permission` WHERE (`main`.`Permission`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`Permission`.`id`, `main`.`Permission`.`name`, `main`.`Permission`.`displayName`, `main`.`Permission`.`module`, `main`.`Permission`.`description`, `main`.`Permission`.`createdAt` FROM `main`.`Permission` WHERE (`main`.`Permission`.`id` = ? AND (`main`.`Permission`.`name` = ? AND 1=1)) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`Permission`.`id`, `main`.`Permission`.`name`, `main`.`Permission`.`displayName`, `main`.`Permission`.`module`, `main`.`Permission`.`description`, `main`.`Permission`.`createdAt` FROM `main`.`Permission` WHERE `main`.`Permission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Permission`.`id` FROM `main`.`Permission` WHERE (`main`.`Permission`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`Permission`.`id`, `main`.`Permission`.`name`, `main`.`Permission`.`displayName`, `main`.`Permission`.`module`, `main`.`Permission`.`description`, `main`.`Permission`.`createdAt` FROM `main`.`Permission` WHERE (`main`.`Permission`.`id` = ? AND (`main`.`Permission`.`name` = ? AND 1=1)) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`Permission`.`id`, `main`.`Permission`.`name`, `main`.`Permission`.`displayName`, `main`.`Permission`.`module`, `main`.`Permission`.`description`, `main`.`Permission`.`createdAt` FROM `main`.`Permission` WHERE `main`.`Permission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Permission`.`id` FROM `main`.`Permission` WHERE (`main`.`Permission`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`Permission`.`id`, `main`.`Permission`.`name`, `main`.`Permission`.`displayName`, `main`.`Permission`.`module`, `main`.`Permission`.`description`, `main`.`Permission`.`createdAt` FROM `main`.`Permission` WHERE (`main`.`Permission`.`id` = ? AND (`main`.`Permission`.`name` = ? AND 1=1)) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`Permission`.`id`, `main`.`Permission`.`name`, `main`.`Permission`.`displayName`, `main`.`Permission`.`module`, `main`.`Permission`.`description`, `main`.`Permission`.`createdAt` FROM `main`.`Permission` WHERE `main`.`Permission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Permission`.`id` FROM `main`.`Permission` WHERE (`main`.`Permission`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`Permission`.`id`, `main`.`Permission`.`name`, `main`.`Permission`.`displayName`, `main`.`Permission`.`module`, `main`.`Permission`.`description`, `main`.`Permission`.`createdAt` FROM `main`.`Permission` WHERE (`main`.`Permission`.`id` = ? AND (`main`.`Permission`.`name` = ? AND 1=1)) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`Permission`.`id`, `main`.`Permission`.`name`, `main`.`Permission`.`displayName`, `main`.`Permission`.`module`, `main`.`Permission`.`description`, `main`.`Permission`.`createdAt` FROM `main`.`Permission` WHERE `main`.`Permission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Permission`.`id` FROM `main`.`Permission` WHERE (`main`.`Permission`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`Permission` (`id`, `name`, `displayName`, `module`, `createdAt`) VALUES (?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`Permission`.`id`, `main`.`Permission`.`name`, `main`.`Permission`.`displayName`, `main`.`Permission`.`module`, `main`.`Permission`.`description`, `main`.`Permission`.`createdAt` FROM `main`.`Permission` WHERE `main`.`Permission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Permission`.`id` FROM `main`.`Permission` WHERE (`main`.`Permission`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`Permission` (`id`, `name`, `displayName`, `module`, `createdAt`) VALUES (?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`Permission`.`id`, `main`.`Permission`.`name`, `main`.`Permission`.`displayName`, `main`.`Permission`.`module`, `main`.`Permission`.`description`, `main`.`Permission`.`createdAt` FROM `main`.`Permission` WHERE `main`.`Permission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Permission`.`id` FROM `main`.`Permission` WHERE (`main`.`Permission`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`Permission` (`id`, `name`, `displayName`, `module`, `createdAt`) VALUES (?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`Permission`.`id`, `main`.`Permission`.`name`, `main`.`Permission`.`displayName`, `main`.`Permission`.`module`, `main`.`Permission`.`description`, `main`.`Permission`.`createdAt` FROM `main`.`Permission` WHERE `main`.`Permission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Permission`.`id` FROM `main`.`Permission` WHERE (`main`.`Permission`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`Permission` (`id`, `name`, `displayName`, `module`, `createdAt`) VALUES (?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`Permission`.`id`, `main`.`Permission`.`name`, `main`.`Permission`.`displayName`, `main`.`Permission`.`module`, `main`.`Permission`.`description`, `main`.`Permission`.`createdAt` FROM `main`.`Permission` WHERE `main`.`Permission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Permission`.`id` FROM `main`.`Permission` WHERE (`main`.`Permission`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`Permission` (`id`, `name`, `displayName`, `module`, `createdAt`) VALUES (?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`Permission`.`id`, `main`.`Permission`.`name`, `main`.`Permission`.`displayName`, `main`.`Permission`.`module`, `main`.`Permission`.`description`, `main`.`Permission`.`createdAt` FROM `main`.`Permission` WHERE `main`.`Permission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Permission`.`id` FROM `main`.`Permission` WHERE (`main`.`Permission`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`Permission` (`id`, `name`, `displayName`, `module`, `createdAt`) VALUES (?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`Permission`.`id`, `main`.`Permission`.`name`, `main`.`Permission`.`displayName`, `main`.`Permission`.`module`, `main`.`Permission`.`description`, `main`.`Permission`.`createdAt` FROM `main`.`Permission` WHERE `main`.`Permission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Permission`.`id` FROM `main`.`Permission` WHERE (`main`.`Permission`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`Permission` (`id`, `name`, `displayName`, `module`, `createdAt`) VALUES (?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`Permission`.`id`, `main`.`Permission`.`name`, `main`.`Permission`.`displayName`, `main`.`Permission`.`module`, `main`.`Permission`.`description`, `main`.`Permission`.`createdAt` FROM `main`.`Permission` WHERE `main`.`Permission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Permission`.`id` FROM `main`.`Permission` WHERE (`main`.`Permission`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`Permission` (`id`, `name`, `displayName`, `module`, `createdAt`) VALUES (?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`Permission`.`id`, `main`.`Permission`.`name`, `main`.`Permission`.`displayName`, `main`.`Permission`.`module`, `main`.`Permission`.`description`, `main`.`Permission`.`createdAt` FROM `main`.`Permission` WHERE `main`.`Permission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Permission`.`id` FROM `main`.`Permission` WHERE (`main`.`Permission`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`Permission` (`id`, `name`, `displayName`, `module`, `createdAt`) VALUES (?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`Permission`.`id`, `main`.`Permission`.`name`, `main`.`Permission`.`displayName`, `main`.`Permission`.`module`, `main`.`Permission`.`description`, `main`.`Permission`.`createdAt` FROM `main`.`Permission` WHERE `main`.`Permission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Permission`.`id` FROM `main`.`Permission` WHERE (`main`.`Permission`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`Permission` (`id`, `name`, `displayName`, `module`, `createdAt`) VALUES (?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`Permission`.`id`, `main`.`Permission`.`name`, `main`.`Permission`.`displayName`, `main`.`Permission`.`module`, `main`.`Permission`.`description`, `main`.`Permission`.`createdAt` FROM `main`.`Permission` WHERE `main`.`Permission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Permission`.`id` FROM `main`.`Permission` WHERE (`main`.`Permission`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`Permission` (`id`, `name`, `displayName`, `module`, `createdAt`) VALUES (?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`Permission`.`id`, `main`.`Permission`.`name`, `main`.`Permission`.`displayName`, `main`.`Permission`.`module`, `main`.`Permission`.`description`, `main`.`Permission`.`createdAt` FROM `main`.`Permission` WHERE `main`.`Permission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Permission`.`id` FROM `main`.`Permission` WHERE (`main`.`Permission`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`Permission` (`id`, `name`, `displayName`, `module`, `createdAt`) VALUES (?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`Permission`.`id`, `main`.`Permission`.`name`, `main`.`Permission`.`displayName`, `main`.`Permission`.`module`, `main`.`Permission`.`description`, `main`.`Permission`.`createdAt` FROM `main`.`Permission` WHERE `main`.`Permission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Permission`.`id` FROM `main`.`Permission` WHERE (`main`.`Permission`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`Permission` (`id`, `name`, `displayName`, `module`, `createdAt`) VALUES (?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`Permission`.`id`, `main`.`Permission`.`name`, `main`.`Permission`.`displayName`, `main`.`Permission`.`module`, `main`.`Permission`.`description`, `main`.`Permission`.`createdAt` FROM `main`.`Permission` WHERE `main`.`Permission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Permission`.`id` FROM `main`.`Permission` WHERE (`main`.`Permission`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`Permission` (`id`, `name`, `displayName`, `module`, `createdAt`) VALUES (?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`Permission`.`id`, `main`.`Permission`.`name`, `main`.`Permission`.`displayName`, `main`.`Permission`.`module`, `main`.`Permission`.`description`, `main`.`Permission`.`createdAt` FROM `main`.`Permission` WHERE `main`.`Permission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Permission`.`id` FROM `main`.`Permission` WHERE (`main`.`Permission`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`Permission` (`id`, `name`, `displayName`, `module`, `createdAt`) VALUES (?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`Permission`.`id`, `main`.`Permission`.`name`, `main`.`Permission`.`displayName`, `main`.`Permission`.`module`, `main`.`Permission`.`description`, `main`.`Permission`.`createdAt` FROM `main`.`Permission` WHERE `main`.`Permission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Permission`.`id` FROM `main`.`Permission` WHERE (`main`.`Permission`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`Permission` (`id`, `name`, `displayName`, `module`, `createdAt`) VALUES (?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`Permission`.`id`, `main`.`Permission`.`name`, `main`.`Permission`.`displayName`, `main`.`Permission`.`module`, `main`.`Permission`.`description`, `main`.`Permission`.`createdAt` FROM `main`.`Permission` WHERE `main`.`Permission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Permission`.`id` FROM `main`.`Permission` WHERE (`main`.`Permission`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`Permission`.`id`, `main`.`Permission`.`name`, `main`.`Permission`.`displayName`, `main`.`Permission`.`module`, `main`.`Permission`.`description`, `main`.`Permission`.`createdAt` FROM `main`.`Permission` WHERE (`main`.`Permission`.`id` = ? AND (`main`.`Permission`.`name` = ? AND 1=1)) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`Permission`.`id`, `main`.`Permission`.`name`, `main`.`Permission`.`displayName`, `main`.`Permission`.`module`, `main`.`Permission`.`description`, `main`.`Permission`.`createdAt` FROM `main`.`Permission` WHERE `main`.`Permission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Permission`.`id` FROM `main`.`Permission` WHERE (`main`.`Permission`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`Permission` (`id`, `name`, `displayName`, `module`, `createdAt`) VALUES (?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`Permission`.`id`, `main`.`Permission`.`name`, `main`.`Permission`.`displayName`, `main`.`Permission`.`module`, `main`.`Permission`.`description`, `main`.`Permission`.`createdAt` FROM `main`.`Permission` WHERE `main`.`Permission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Permission`.`id` FROM `main`.`Permission` WHERE (`main`.`Permission`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`Permission` (`id`, `name`, `displayName`, `module`, `createdAt`) VALUES (?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`Permission`.`id`, `main`.`Permission`.`name`, `main`.`Permission`.`displayName`, `main`.`Permission`.`module`, `main`.`Permission`.`description`, `main`.`Permission`.`createdAt` FROM `main`.`Permission` WHERE `main`.`Permission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Permission`.`id` FROM `main`.`Permission` WHERE (`main`.`Permission`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`Permission` (`id`, `name`, `displayName`, `module`, `createdAt`) VALUES (?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`Permission`.`id`, `main`.`Permission`.`name`, `main`.`Permission`.`displayName`, `main`.`Permission`.`module`, `main`.`Permission`.`description`, `main`.`Permission`.`createdAt` FROM `main`.`Permission` WHERE `main`.`Permission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Permission`.`id` FROM `main`.`Permission` WHERE (`main`.`Permission`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`Permission` (`id`, `name`, `displayName`, `module`, `createdAt`) VALUES (?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`Permission`.`id`, `main`.`Permission`.`name`, `main`.`Permission`.`displayName`, `main`.`Permission`.`module`, `main`.`Permission`.`description`, `main`.`Permission`.`createdAt` FROM `main`.`Permission` WHERE `main`.`Permission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Permission`.`id` FROM `main`.`Permission` WHERE (`main`.`Permission`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`Permission`.`id`, `main`.`Permission`.`name`, `main`.`Permission`.`displayName`, `main`.`Permission`.`module`, `main`.`Permission`.`description`, `main`.`Permission`.`createdAt` FROM `main`.`Permission` WHERE (`main`.`Permission`.`id` = ? AND (`main`.`Permission`.`name` = ? AND 1=1)) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`Permission`.`id`, `main`.`Permission`.`name`, `main`.`Permission`.`displayName`, `main`.`Permission`.`module`, `main`.`Permission`.`description`, `main`.`Permission`.`createdAt` FROM `main`.`Permission` WHERE `main`.`Permission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Permission`.`id` FROM `main`.`Permission` WHERE (`main`.`Permission`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`Permission`.`id`, `main`.`Permission`.`name`, `main`.`Permission`.`displayName`, `main`.`Permission`.`module`, `main`.`Permission`.`description`, `main`.`Permission`.`createdAt` FROM `main`.`Permission` WHERE (`main`.`Permission`.`id` = ? AND (`main`.`Permission`.`name` = ? AND 1=1)) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`Permission`.`id`, `main`.`Permission`.`name`, `main`.`Permission`.`displayName`, `main`.`Permission`.`module`, `main`.`Permission`.`description`, `main`.`Permission`.`createdAt` FROM `main`.`Permission` WHERE `main`.`Permission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Permission`.`id` FROM `main`.`Permission` WHERE (`main`.`Permission`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`Permission` (`id`, `name`, `displayName`, `module`, `createdAt`) VALUES (?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`Permission`.`id`, `main`.`Permission`.`name`, `main`.`Permission`.`displayName`, `main`.`Permission`.`module`, `main`.`Permission`.`description`, `main`.`Permission`.`createdAt` FROM `main`.`Permission` WHERE `main`.`Permission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Permission`.`id` FROM `main`.`Permission` WHERE (`main`.`Permission`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`Permission` (`id`, `name`, `displayName`, `module`, `createdAt`) VALUES (?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`Permission`.`id`, `main`.`Permission`.`name`, `main`.`Permission`.`displayName`, `main`.`Permission`.`module`, `main`.`Permission`.`description`, `main`.`Permission`.`createdAt` FROM `main`.`Permission` WHERE `main`.`Permission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Permission`.`id` FROM `main`.`Permission` WHERE (`main`.`Permission`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`Permission` (`id`, `name`, `displayName`, `module`, `createdAt`) VALUES (?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`Permission`.`id`, `main`.`Permission`.`name`, `main`.`Permission`.`displayName`, `main`.`Permission`.`module`, `main`.`Permission`.`description`, `main`.`Permission`.`createdAt` FROM `main`.`Permission` WHERE `main`.`Permission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Permission`.`id` FROM `main`.`Permission` WHERE (`main`.`Permission`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`Permission`.`id`, `main`.`Permission`.`name`, `main`.`Permission`.`displayName`, `main`.`Permission`.`module`, `main`.`Permission`.`description`, `main`.`Permission`.`createdAt` FROM `main`.`Permission` WHERE (`main`.`Permission`.`id` = ? AND (`main`.`Permission`.`name` = ? AND 1=1)) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`Permission`.`id`, `main`.`Permission`.`name`, `main`.`Permission`.`displayName`, `main`.`Permission`.`module`, `main`.`Permission`.`description`, `main`.`Permission`.`createdAt` FROM `main`.`Permission` WHERE `main`.`Permission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Permission`.`id` FROM `main`.`Permission` WHERE (`main`.`Permission`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`Permission` (`id`, `name`, `displayName`, `module`, `createdAt`) VALUES (?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`Permission`.`id`, `main`.`Permission`.`name`, `main`.`Permission`.`displayName`, `main`.`Permission`.`module`, `main`.`Permission`.`description`, `main`.`Permission`.`createdAt` FROM `main`.`Permission` WHERE `main`.`Permission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Permission`.`id` FROM `main`.`Permission` WHERE (`main`.`Permission`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`Permission` (`id`, `name`, `displayName`, `module`, `createdAt`) VALUES (?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`Permission`.`id`, `main`.`Permission`.`name`, `main`.`Permission`.`displayName`, `main`.`Permission`.`module`, `main`.`Permission`.`description`, `main`.`Permission`.`createdAt` FROM `main`.`Permission` WHERE `main`.`Permission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Permission`.`id` FROM `main`.`Permission` WHERE (`main`.`Permission`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`Permission` (`id`, `name`, `displayName`, `module`, `createdAt`) VALUES (?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`Permission`.`id`, `main`.`Permission`.`name`, `main`.`Permission`.`displayName`, `main`.`Permission`.`module`, `main`.`Permission`.`description`, `main`.`Permission`.`createdAt` FROM `main`.`Permission` WHERE `main`.`Permission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Permission`.`id` FROM `main`.`Permission` WHERE (`main`.`Permission`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`Permission` (`id`, `name`, `displayName`, `module`, `createdAt`) VALUES (?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`Permission`.`id`, `main`.`Permission`.`name`, `main`.`Permission`.`displayName`, `main`.`Permission`.`module`, `main`.`Permission`.`description`, `main`.`Permission`.`createdAt` FROM `main`.`Permission` WHERE `main`.`Permission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Permission`.`id` FROM `main`.`Permission` WHERE (`main`.`Permission`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`Permission` (`id`, `name`, `displayName`, `module`, `createdAt`) VALUES (?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`Permission`.`id`, `main`.`Permission`.`name`, `main`.`Permission`.`displayName`, `main`.`Permission`.`module`, `main`.`Permission`.`description`, `main`.`Permission`.`createdAt` FROM `main`.`Permission` WHERE `main`.`Permission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Permission`.`id` FROM `main`.`Permission` WHERE (`main`.`Permission`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`Permission` (`id`, `name`, `displayName`, `module`, `createdAt`) VALUES (?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`Permission`.`id`, `main`.`Permission`.`name`, `main`.`Permission`.`displayName`, `main`.`Permission`.`module`, `main`.`Permission`.`description`, `main`.`Permission`.`createdAt` FROM `main`.`Permission` WHERE `main`.`Permission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query SELECT `main`.`Permission`.`id`, `main`.`Permission`.`name`, `main`.`Permission`.`displayName`, `main`.`Permission`.`module`, `main`.`Permission`.`description`, `main`.`Permission`.`createdAt` FROM `main`.`Permission` WHERE 1=1 LIMIT ? OFFSET ?
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query SELECT `main`.`Permission`.`id`, `main`.`Permission`.`name`, `main`.`Permission`.`displayName`, `main`.`Permission`.`module`, `main`.`Permission`.`description`, `main`.`Permission`.`createdAt` FROM `main`.`Permission` WHERE `main`.`Permission`.`name` IN (?,?,?,?,?,?,?,?) LIMIT ? OFFSET ?
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query SELECT `main`.`Permission`.`id`, `main`.`Permission`.`name`, `main`.`Permission`.`displayName`, `main`.`Permission`.`module`, `main`.`Permission`.`description`, `main`.`Permission`.`createdAt` FROM `main`.`Permission` WHERE `main`.`Permission`.`name` IN (?,?,?,?,?) LIMIT ? OFFSET ?
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`RolePermission`.`id` FROM `main`.`RolePermission` WHERE ((`main`.`RolePermission`.`roleId` = ? AND `main`.`RolePermission`.`permissionId` = ?) AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`RolePermission` (`id`, `roleId`, `permissionId`, `createdAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`RolePermission`.`id`, `main`.`RolePermission`.`roleId`, `main`.`RolePermission`.`permissionId`, `main`.`RolePermission`.`createdAt` FROM `main`.`RolePermission` WHERE `main`.`RolePermission`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`WorkUnit`.`id` FROM `main`.`WorkUnit` WHERE (`main`.`WorkUnit`.`code` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`WorkUnit` (`id`, `name`, `code`, `headName`, `isActive`, `createdAt`, `updatedAt`) VALUES (?,?,?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`WorkUnit`.`id`, `main`.`WorkUnit`.`name`, `main`.`WorkUnit`.`code`, `main`.`WorkUnit`.`description`, `main`.`WorkUnit`.`headName`, `main`.`WorkUnit`.`isActive`, `main`.`WorkUnit`.`createdAt`, `main`.`WorkUnit`.`updatedAt` FROM `main`.`WorkUnit` WHERE `main`.`WorkUnit`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`WorkUnit`.`id` FROM `main`.`WorkUnit` WHERE (`main`.`WorkUnit`.`code` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`WorkUnit` (`id`, `name`, `code`, `headName`, `isActive`, `createdAt`, `updatedAt`) VALUES (?,?,?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`WorkUnit`.`id`, `main`.`WorkUnit`.`name`, `main`.`WorkUnit`.`code`, `main`.`WorkUnit`.`description`, `main`.`WorkUnit`.`headName`, `main`.`WorkUnit`.`isActive`, `main`.`WorkUnit`.`createdAt`, `main`.`WorkUnit`.`updatedAt` FROM `main`.`WorkUnit` WHERE `main`.`WorkUnit`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`WorkUnit`.`id` FROM `main`.`WorkUnit` WHERE (`main`.`WorkUnit`.`code` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`WorkUnit` (`id`, `name`, `code`, `headName`, `isActive`, `createdAt`, `updatedAt`) VALUES (?,?,?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`WorkUnit`.`id`, `main`.`WorkUnit`.`name`, `main`.`WorkUnit`.`code`, `main`.`WorkUnit`.`description`, `main`.`WorkUnit`.`headName`, `main`.`WorkUnit`.`isActive`, `main`.`WorkUnit`.`createdAt`, `main`.`WorkUnit`.`updatedAt` FROM `main`.`WorkUnit` WHERE `main`.`WorkUnit`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`User`.`id` FROM `main`.`User` WHERE (`main`.`User`.`email` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`User` (`id`, `email`, `password`, `name`, `nip`, `phone`, `roleId`, `workUnitId`, `isActive`, `createdAt`, `updatedAt`) VALUES (?,?,?,?,?,?,?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`User`.`id`, `main`.`User`.`email`, `main`.`User`.`password`, `main`.`User`.`name`, `main`.`User`.`nip`, `main`.`User`.`phone`, `main`.`User`.`avatar`, `main`.`User`.`roleId`, `main`.`User`.`workUnitId`, `main`.`User`.`isActive`, `main`.`User`.`lastLoginAt`, `main`.`User`.`createdAt`, `main`.`User`.`updatedAt` FROM `main`.`User` WHERE `main`.`User`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`User`.`id` FROM `main`.`User` WHERE (`main`.`User`.`email` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`User` (`id`, `email`, `password`, `name`, `nip`, `phone`, `roleId`, `workUnitId`, `isActive`, `createdAt`, `updatedAt`) VALUES (?,?,?,?,?,?,?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`User`.`id`, `main`.`User`.`email`, `main`.`User`.`password`, `main`.`User`.`name`, `main`.`User`.`nip`, `main`.`User`.`phone`, `main`.`User`.`avatar`, `main`.`User`.`roleId`, `main`.`User`.`workUnitId`, `main`.`User`.`isActive`, `main`.`User`.`lastLoginAt`, `main`.`User`.`createdAt`, `main`.`User`.`updatedAt` FROM `main`.`User` WHERE `main`.`User`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`User`.`id` FROM `main`.`User` WHERE (`main`.`User`.`email` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`User` (`id`, `email`, `password`, `name`, `nip`, `phone`, `roleId`, `workUnitId`, `isActive`, `createdAt`, `updatedAt`) VALUES (?,?,?,?,?,?,?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`User`.`id`, `main`.`User`.`email`, `main`.`User`.`password`, `main`.`User`.`name`, `main`.`User`.`nip`, `main`.`User`.`phone`, `main`.`User`.`avatar`, `main`.`User`.`roleId`, `main`.`User`.`workUnitId`, `main`.`User`.`isActive`, `main`.`User`.`lastLoginAt`, `main`.`User`.`createdAt`, `main`.`User`.`updatedAt` FROM `main`.`User` WHERE `main`.`User`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Category`.`id` FROM `main`.`Category` WHERE (`main`.`Category`.`code` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`Category`.`id`, `main`.`Category`.`name`, `main`.`Category`.`code`, `main`.`Category`.`isActive`, `main`.`Category`.`createdAt`, `main`.`Category`.`updatedAt` FROM `main`.`Category` WHERE (`main`.`Category`.`id` = ? AND (`main`.`Category`.`code` = ? AND 1=1)) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`Category`.`id`, `main`.`Category`.`name`, `main`.`Category`.`code`, `main`.`Category`.`isActive`, `main`.`Category`.`createdAt`, `main`.`Category`.`updatedAt` FROM `main`.`Category` WHERE `main`.`Category`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Category`.`id` FROM `main`.`Category` WHERE (`main`.`Category`.`code` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`Category`.`id`, `main`.`Category`.`name`, `main`.`Category`.`code`, `main`.`Category`.`isActive`, `main`.`Category`.`createdAt`, `main`.`Category`.`updatedAt` FROM `main`.`Category` WHERE (`main`.`Category`.`id` = ? AND (`main`.`Category`.`code` = ? AND 1=1)) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`Category`.`id`, `main`.`Category`.`name`, `main`.`Category`.`code`, `main`.`Category`.`isActive`, `main`.`Category`.`createdAt`, `main`.`Category`.`updatedAt` FROM `main`.`Category` WHERE `main`.`Category`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Category`.`id` FROM `main`.`Category` WHERE (`main`.`Category`.`code` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`Category`.`id`, `main`.`Category`.`name`, `main`.`Category`.`code`, `main`.`Category`.`isActive`, `main`.`Category`.`createdAt`, `main`.`Category`.`updatedAt` FROM `main`.`Category` WHERE (`main`.`Category`.`id` = ? AND (`main`.`Category`.`code` = ? AND 1=1)) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`Category`.`id`, `main`.`Category`.`name`, `main`.`Category`.`code`, `main`.`Category`.`isActive`, `main`.`Category`.`createdAt`, `main`.`Category`.`updatedAt` FROM `main`.`Category` WHERE `main`.`Category`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Category`.`id` FROM `main`.`Category` WHERE (`main`.`Category`.`code` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`Category`.`id`, `main`.`Category`.`name`, `main`.`Category`.`code`, `main`.`Category`.`isActive`, `main`.`Category`.`createdAt`, `main`.`Category`.`updatedAt` FROM `main`.`Category` WHERE (`main`.`Category`.`id` = ? AND (`main`.`Category`.`code` = ? AND 1=1)) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`Category`.`id`, `main`.`Category`.`name`, `main`.`Category`.`code`, `main`.`Category`.`isActive`, `main`.`Category`.`createdAt`, `main`.`Category`.`updatedAt` FROM `main`.`Category` WHERE `main`.`Category`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Category`.`id` FROM `main`.`Category` WHERE (`main`.`Category`.`code` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`Category` (`id`, `name`, `code`, `isActive`, `createdAt`, `updatedAt`) VALUES (?,?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`Category`.`id`, `main`.`Category`.`name`, `main`.`Category`.`code`, `main`.`Category`.`isActive`, `main`.`Category`.`createdAt`, `main`.`Category`.`updatedAt` FROM `main`.`Category` WHERE `main`.`Category`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Category`.`id` FROM `main`.`Category` WHERE (`main`.`Category`.`code` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`Category` (`id`, `name`, `code`, `isActive`, `createdAt`, `updatedAt`) VALUES (?,?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`Category`.`id`, `main`.`Category`.`name`, `main`.`Category`.`code`, `main`.`Category`.`isActive`, `main`.`Category`.`createdAt`, `main`.`Category`.`updatedAt` FROM `main`.`Category` WHERE `main`.`Category`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Category`.`id` FROM `main`.`Category` WHERE (`main`.`Category`.`code` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`Category`.`id`, `main`.`Category`.`name`, `main`.`Category`.`code`, `main`.`Category`.`isActive`, `main`.`Category`.`createdAt`, `main`.`Category`.`updatedAt` FROM `main`.`Category` WHERE (`main`.`Category`.`id` = ? AND (`main`.`Category`.`code` = ? AND 1=1)) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`Category`.`id`, `main`.`Category`.`name`, `main`.`Category`.`code`, `main`.`Category`.`isActive`, `main`.`Category`.`createdAt`, `main`.`Category`.`updatedAt` FROM `main`.`Category` WHERE `main`.`Category`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Category`.`id` FROM `main`.`Category` WHERE (`main`.`Category`.`code` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`Category` (`id`, `name`, `code`, `isActive`, `createdAt`, `updatedAt`) VALUES (?,?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`Category`.`id`, `main`.`Category`.`name`, `main`.`Category`.`code`, `main`.`Category`.`isActive`, `main`.`Category`.`createdAt`, `main`.`Category`.`updatedAt` FROM `main`.`Category` WHERE `main`.`Category`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`UnitMeasurement`.`id` FROM `main`.`UnitMeasurement` WHERE (`main`.`UnitMeasurement`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`UnitMeasurement` (`id`, `name`, `createdAt`, `updatedAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`UnitMeasurement`.`id`, `main`.`UnitMeasurement`.`name`, `main`.`UnitMeasurement`.`createdAt`, `main`.`UnitMeasurement`.`updatedAt` FROM `main`.`UnitMeasurement` WHERE `main`.`UnitMeasurement`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`UnitMeasurement`.`id` FROM `main`.`UnitMeasurement` WHERE (`main`.`UnitMeasurement`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`UnitMeasurement`.`id`, `main`.`UnitMeasurement`.`name`, `main`.`UnitMeasurement`.`createdAt`, `main`.`UnitMeasurement`.`updatedAt` FROM `main`.`UnitMeasurement` WHERE (`main`.`UnitMeasurement`.`id` = ? AND (`main`.`UnitMeasurement`.`name` = ? AND 1=1)) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`UnitMeasurement`.`id`, `main`.`UnitMeasurement`.`name`, `main`.`UnitMeasurement`.`createdAt`, `main`.`UnitMeasurement`.`updatedAt` FROM `main`.`UnitMeasurement` WHERE `main`.`UnitMeasurement`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`UnitMeasurement`.`id` FROM `main`.`UnitMeasurement` WHERE (`main`.`UnitMeasurement`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`UnitMeasurement`.`id`, `main`.`UnitMeasurement`.`name`, `main`.`UnitMeasurement`.`createdAt`, `main`.`UnitMeasurement`.`updatedAt` FROM `main`.`UnitMeasurement` WHERE (`main`.`UnitMeasurement`.`id` = ? AND (`main`.`UnitMeasurement`.`name` = ? AND 1=1)) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`UnitMeasurement`.`id`, `main`.`UnitMeasurement`.`name`, `main`.`UnitMeasurement`.`createdAt`, `main`.`UnitMeasurement`.`updatedAt` FROM `main`.`UnitMeasurement` WHERE `main`.`UnitMeasurement`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`UnitMeasurement`.`id` FROM `main`.`UnitMeasurement` WHERE (`main`.`UnitMeasurement`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`UnitMeasurement` (`id`, `name`, `createdAt`, `updatedAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`UnitMeasurement`.`id`, `main`.`UnitMeasurement`.`name`, `main`.`UnitMeasurement`.`createdAt`, `main`.`UnitMeasurement`.`updatedAt` FROM `main`.`UnitMeasurement` WHERE `main`.`UnitMeasurement`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`UnitMeasurement`.`id` FROM `main`.`UnitMeasurement` WHERE (`main`.`UnitMeasurement`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`UnitMeasurement`.`id`, `main`.`UnitMeasurement`.`name`, `main`.`UnitMeasurement`.`createdAt`, `main`.`UnitMeasurement`.`updatedAt` FROM `main`.`UnitMeasurement` WHERE (`main`.`UnitMeasurement`.`id` = ? AND (`main`.`UnitMeasurement`.`name` = ? AND 1=1)) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`UnitMeasurement`.`id`, `main`.`UnitMeasurement`.`name`, `main`.`UnitMeasurement`.`createdAt`, `main`.`UnitMeasurement`.`updatedAt` FROM `main`.`UnitMeasurement` WHERE `main`.`UnitMeasurement`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`UnitMeasurement`.`id` FROM `main`.`UnitMeasurement` WHERE (`main`.`UnitMeasurement`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`UnitMeasurement` (`id`, `name`, `createdAt`, `updatedAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`UnitMeasurement`.`id`, `main`.`UnitMeasurement`.`name`, `main`.`UnitMeasurement`.`createdAt`, `main`.`UnitMeasurement`.`updatedAt` FROM `main`.`UnitMeasurement` WHERE `main`.`UnitMeasurement`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`UnitMeasurement`.`id` FROM `main`.`UnitMeasurement` WHERE (`main`.`UnitMeasurement`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`UnitMeasurement`.`id`, `main`.`UnitMeasurement`.`name`, `main`.`UnitMeasurement`.`createdAt`, `main`.`UnitMeasurement`.`updatedAt` FROM `main`.`UnitMeasurement` WHERE (`main`.`UnitMeasurement`.`id` = ? AND (`main`.`UnitMeasurement`.`name` = ? AND 1=1)) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`UnitMeasurement`.`id`, `main`.`UnitMeasurement`.`name`, `main`.`UnitMeasurement`.`createdAt`, `main`.`UnitMeasurement`.`updatedAt` FROM `main`.`UnitMeasurement` WHERE `main`.`UnitMeasurement`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`UnitMeasurement`.`id` FROM `main`.`UnitMeasurement` WHERE (`main`.`UnitMeasurement`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`UnitMeasurement`.`id`, `main`.`UnitMeasurement`.`name`, `main`.`UnitMeasurement`.`createdAt`, `main`.`UnitMeasurement`.`updatedAt` FROM `main`.`UnitMeasurement` WHERE (`main`.`UnitMeasurement`.`id` = ? AND (`main`.`UnitMeasurement`.`name` = ? AND 1=1)) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`UnitMeasurement`.`id`, `main`.`UnitMeasurement`.`name`, `main`.`UnitMeasurement`.`createdAt`, `main`.`UnitMeasurement`.`updatedAt` FROM `main`.`UnitMeasurement` WHERE `main`.`UnitMeasurement`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`UnitMeasurement`.`id` FROM `main`.`UnitMeasurement` WHERE (`main`.`UnitMeasurement`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`UnitMeasurement`.`id`, `main`.`UnitMeasurement`.`name`, `main`.`UnitMeasurement`.`createdAt`, `main`.`UnitMeasurement`.`updatedAt` FROM `main`.`UnitMeasurement` WHERE (`main`.`UnitMeasurement`.`id` = ? AND (`main`.`UnitMeasurement`.`name` = ? AND 1=1)) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`UnitMeasurement`.`id`, `main`.`UnitMeasurement`.`name`, `main`.`UnitMeasurement`.`createdAt`, `main`.`UnitMeasurement`.`updatedAt` FROM `main`.`UnitMeasurement` WHERE `main`.`UnitMeasurement`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`UnitMeasurement`.`id` FROM `main`.`UnitMeasurement` WHERE (`main`.`UnitMeasurement`.`name` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`UnitMeasurement` (`id`, `name`, `createdAt`, `updatedAt`) VALUES (?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`UnitMeasurement`.`id`, `main`.`UnitMeasurement`.`name`, `main`.`UnitMeasurement`.`createdAt`, `main`.`UnitMeasurement`.`updatedAt` FROM `main`.`UnitMeasurement` WHERE `main`.`UnitMeasurement`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Supplier`.`id` FROM `main`.`Supplier` WHERE (`main`.`Supplier`.`code` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`Supplier` (`id`, `code`, `name`, `contactName`, `phone`, `email`, `address`, `isActive`, `createdAt`, `updatedAt`) VALUES (?,?,?,?,?,?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`Supplier`.`id`, `main`.`Supplier`.`code`, `main`.`Supplier`.`name`, `main`.`Supplier`.`contactName`, `main`.`Supplier`.`phone`, `main`.`Supplier`.`email`, `main`.`Supplier`.`address`, `main`.`Supplier`.`npwp`, `main`.`Supplier`.`isActive`, `main`.`Supplier`.`notes`, `main`.`Supplier`.`createdAt`, `main`.`Supplier`.`updatedAt` FROM `main`.`Supplier` WHERE `main`.`Supplier`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Supplier`.`id` FROM `main`.`Supplier` WHERE (`main`.`Supplier`.`code` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`Supplier` (`id`, `code`, `name`, `contactName`, `phone`, `email`, `address`, `isActive`, `createdAt`, `updatedAt`) VALUES (?,?,?,?,?,?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`Supplier`.`id`, `main`.`Supplier`.`code`, `main`.`Supplier`.`name`, `main`.`Supplier`.`contactName`, `main`.`Supplier`.`phone`, `main`.`Supplier`.`email`, `main`.`Supplier`.`address`, `main`.`Supplier`.`npwp`, `main`.`Supplier`.`isActive`, `main`.`Supplier`.`notes`, `main`.`Supplier`.`createdAt`, `main`.`Supplier`.`updatedAt` FROM `main`.`Supplier` WHERE `main`.`Supplier`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Supplier`.`id` FROM `main`.`Supplier` WHERE (`main`.`Supplier`.`code` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`Supplier` (`id`, `code`, `name`, `contactName`, `phone`, `email`, `address`, `isActive`, `createdAt`, `updatedAt`) VALUES (?,?,?,?,?,?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`Supplier`.`id`, `main`.`Supplier`.`code`, `main`.`Supplier`.`name`, `main`.`Supplier`.`contactName`, `main`.`Supplier`.`phone`, `main`.`Supplier`.`email`, `main`.`Supplier`.`address`, `main`.`Supplier`.`npwp`, `main`.`Supplier`.`isActive`, `main`.`Supplier`.`notes`, `main`.`Supplier`.`createdAt`, `main`.`Supplier`.`updatedAt` FROM `main`.`Supplier` WHERE `main`.`Supplier`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query SELECT `main`.`Category`.`id`, `main`.`Category`.`name`, `main`.`Category`.`code`, `main`.`Category`.`isActive`, `main`.`Category`.`createdAt`, `main`.`Category`.`updatedAt` FROM `main`.`Category` WHERE 1=1 LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`UnitMeasurement`.`id`, `main`.`UnitMeasurement`.`name`, `main`.`UnitMeasurement`.`createdAt`, `main`.`UnitMeasurement`.`updatedAt` FROM `main`.`UnitMeasurement` WHERE 1=1 LIMIT ? OFFSET ?
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Item`.`id` FROM `main`.`Item` WHERE (`main`.`Item`.`code` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`Item`.`id`, `main`.`Item`.`code`, `main`.`Item`.`barcode`, `main`.`Item`.`name`, `main`.`Item`.`categoryId`, `main`.`Item`.`unitId`, `main`.`Item`.`brand`, `main`.`Item`.`specification`, `main`.`Item`.`storageLocation`, `main`.`Item`.`minStock`, `main`.`Item`.`maxStock`, `main`.`Item`.`currentStock`, `main`.`Item`.`unitPrice`, `main`.`Item`.`isActive`, `main`.`Item`.`photo`, `main`.`Item`.`notes`, `main`.`Item`.`createdAt`, `main`.`Item`.`updatedAt` FROM `main`.`Item` WHERE (`main`.`Item`.`id` = ? AND (`main`.`Item`.`code` = ? AND 1=1)) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`Item`.`id`, `main`.`Item`.`code`, `main`.`Item`.`barcode`, `main`.`Item`.`name`, `main`.`Item`.`categoryId`, `main`.`Item`.`unitId`, `main`.`Item`.`brand`, `main`.`Item`.`specification`, `main`.`Item`.`storageLocation`, `main`.`Item`.`minStock`, `main`.`Item`.`maxStock`, `main`.`Item`.`currentStock`, `main`.`Item`.`unitPrice`, `main`.`Item`.`isActive`, `main`.`Item`.`photo`, `main`.`Item`.`notes`, `main`.`Item`.`createdAt`, `main`.`Item`.`updatedAt` FROM `main`.`Item` WHERE `main`.`Item`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Item`.`id` FROM `main`.`Item` WHERE (`main`.`Item`.`code` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`Item`.`id`, `main`.`Item`.`code`, `main`.`Item`.`barcode`, `main`.`Item`.`name`, `main`.`Item`.`categoryId`, `main`.`Item`.`unitId`, `main`.`Item`.`brand`, `main`.`Item`.`specification`, `main`.`Item`.`storageLocation`, `main`.`Item`.`minStock`, `main`.`Item`.`maxStock`, `main`.`Item`.`currentStock`, `main`.`Item`.`unitPrice`, `main`.`Item`.`isActive`, `main`.`Item`.`photo`, `main`.`Item`.`notes`, `main`.`Item`.`createdAt`, `main`.`Item`.`updatedAt` FROM `main`.`Item` WHERE (`main`.`Item`.`id` = ? AND (`main`.`Item`.`code` = ? AND 1=1)) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`Item`.`id`, `main`.`Item`.`code`, `main`.`Item`.`barcode`, `main`.`Item`.`name`, `main`.`Item`.`categoryId`, `main`.`Item`.`unitId`, `main`.`Item`.`brand`, `main`.`Item`.`specification`, `main`.`Item`.`storageLocation`, `main`.`Item`.`minStock`, `main`.`Item`.`maxStock`, `main`.`Item`.`currentStock`, `main`.`Item`.`unitPrice`, `main`.`Item`.`isActive`, `main`.`Item`.`photo`, `main`.`Item`.`notes`, `main`.`Item`.`createdAt`, `main`.`Item`.`updatedAt` FROM `main`.`Item` WHERE `main`.`Item`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Item`.`id` FROM `main`.`Item` WHERE (`main`.`Item`.`code` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`Item`.`id`, `main`.`Item`.`code`, `main`.`Item`.`barcode`, `main`.`Item`.`name`, `main`.`Item`.`categoryId`, `main`.`Item`.`unitId`, `main`.`Item`.`brand`, `main`.`Item`.`specification`, `main`.`Item`.`storageLocation`, `main`.`Item`.`minStock`, `main`.`Item`.`maxStock`, `main`.`Item`.`currentStock`, `main`.`Item`.`unitPrice`, `main`.`Item`.`isActive`, `main`.`Item`.`photo`, `main`.`Item`.`notes`, `main`.`Item`.`createdAt`, `main`.`Item`.`updatedAt` FROM `main`.`Item` WHERE (`main`.`Item`.`id` = ? AND (`main`.`Item`.`code` = ? AND 1=1)) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`Item`.`id`, `main`.`Item`.`code`, `main`.`Item`.`barcode`, `main`.`Item`.`name`, `main`.`Item`.`categoryId`, `main`.`Item`.`unitId`, `main`.`Item`.`brand`, `main`.`Item`.`specification`, `main`.`Item`.`storageLocation`, `main`.`Item`.`minStock`, `main`.`Item`.`maxStock`, `main`.`Item`.`currentStock`, `main`.`Item`.`unitPrice`, `main`.`Item`.`isActive`, `main`.`Item`.`photo`, `main`.`Item`.`notes`, `main`.`Item`.`createdAt`, `main`.`Item`.`updatedAt` FROM `main`.`Item` WHERE `main`.`Item`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Item`.`id` FROM `main`.`Item` WHERE (`main`.`Item`.`code` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`Item`.`id`, `main`.`Item`.`code`, `main`.`Item`.`barcode`, `main`.`Item`.`name`, `main`.`Item`.`categoryId`, `main`.`Item`.`unitId`, `main`.`Item`.`brand`, `main`.`Item`.`specification`, `main`.`Item`.`storageLocation`, `main`.`Item`.`minStock`, `main`.`Item`.`maxStock`, `main`.`Item`.`currentStock`, `main`.`Item`.`unitPrice`, `main`.`Item`.`isActive`, `main`.`Item`.`photo`, `main`.`Item`.`notes`, `main`.`Item`.`createdAt`, `main`.`Item`.`updatedAt` FROM `main`.`Item` WHERE (`main`.`Item`.`id` = ? AND (`main`.`Item`.`code` = ? AND 1=1)) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`Item`.`id`, `main`.`Item`.`code`, `main`.`Item`.`barcode`, `main`.`Item`.`name`, `main`.`Item`.`categoryId`, `main`.`Item`.`unitId`, `main`.`Item`.`brand`, `main`.`Item`.`specification`, `main`.`Item`.`storageLocation`, `main`.`Item`.`minStock`, `main`.`Item`.`maxStock`, `main`.`Item`.`currentStock`, `main`.`Item`.`unitPrice`, `main`.`Item`.`isActive`, `main`.`Item`.`photo`, `main`.`Item`.`notes`, `main`.`Item`.`createdAt`, `main`.`Item`.`updatedAt` FROM `main`.`Item` WHERE `main`.`Item`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Item`.`id` FROM `main`.`Item` WHERE (`main`.`Item`.`code` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`Item`.`id`, `main`.`Item`.`code`, `main`.`Item`.`barcode`, `main`.`Item`.`name`, `main`.`Item`.`categoryId`, `main`.`Item`.`unitId`, `main`.`Item`.`brand`, `main`.`Item`.`specification`, `main`.`Item`.`storageLocation`, `main`.`Item`.`minStock`, `main`.`Item`.`maxStock`, `main`.`Item`.`currentStock`, `main`.`Item`.`unitPrice`, `main`.`Item`.`isActive`, `main`.`Item`.`photo`, `main`.`Item`.`notes`, `main`.`Item`.`createdAt`, `main`.`Item`.`updatedAt` FROM `main`.`Item` WHERE (`main`.`Item`.`id` = ? AND (`main`.`Item`.`code` = ? AND 1=1)) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`Item`.`id`, `main`.`Item`.`code`, `main`.`Item`.`barcode`, `main`.`Item`.`name`, `main`.`Item`.`categoryId`, `main`.`Item`.`unitId`, `main`.`Item`.`brand`, `main`.`Item`.`specification`, `main`.`Item`.`storageLocation`, `main`.`Item`.`minStock`, `main`.`Item`.`maxStock`, `main`.`Item`.`currentStock`, `main`.`Item`.`unitPrice`, `main`.`Item`.`isActive`, `main`.`Item`.`photo`, `main`.`Item`.`notes`, `main`.`Item`.`createdAt`, `main`.`Item`.`updatedAt` FROM `main`.`Item` WHERE `main`.`Item`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Item`.`id` FROM `main`.`Item` WHERE (`main`.`Item`.`code` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`Item` (`id`, `code`, `name`, `categoryId`, `unitId`, `brand`, `minStock`, `maxStock`, `currentStock`, `unitPrice`, `isActive`, `createdAt`, `updatedAt`) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`Item`.`id`, `main`.`Item`.`code`, `main`.`Item`.`barcode`, `main`.`Item`.`name`, `main`.`Item`.`categoryId`, `main`.`Item`.`unitId`, `main`.`Item`.`brand`, `main`.`Item`.`specification`, `main`.`Item`.`storageLocation`, `main`.`Item`.`minStock`, `main`.`Item`.`maxStock`, `main`.`Item`.`currentStock`, `main`.`Item`.`unitPrice`, `main`.`Item`.`isActive`, `main`.`Item`.`photo`, `main`.`Item`.`notes`, `main`.`Item`.`createdAt`, `main`.`Item`.`updatedAt` FROM `main`.`Item` WHERE `main`.`Item`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Item`.`id` FROM `main`.`Item` WHERE (`main`.`Item`.`code` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`Item` (`id`, `code`, `name`, `categoryId`, `unitId`, `brand`, `minStock`, `maxStock`, `currentStock`, `unitPrice`, `isActive`, `createdAt`, `updatedAt`) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`Item`.`id`, `main`.`Item`.`code`, `main`.`Item`.`barcode`, `main`.`Item`.`name`, `main`.`Item`.`categoryId`, `main`.`Item`.`unitId`, `main`.`Item`.`brand`, `main`.`Item`.`specification`, `main`.`Item`.`storageLocation`, `main`.`Item`.`minStock`, `main`.`Item`.`maxStock`, `main`.`Item`.`currentStock`, `main`.`Item`.`unitPrice`, `main`.`Item`.`isActive`, `main`.`Item`.`photo`, `main`.`Item`.`notes`, `main`.`Item`.`createdAt`, `main`.`Item`.`updatedAt` FROM `main`.`Item` WHERE `main`.`Item`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Item`.`id` FROM `main`.`Item` WHERE (`main`.`Item`.`code` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`Item` (`id`, `code`, `name`, `categoryId`, `unitId`, `brand`, `minStock`, `maxStock`, `currentStock`, `unitPrice`, `isActive`, `createdAt`, `updatedAt`) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`Item`.`id`, `main`.`Item`.`code`, `main`.`Item`.`barcode`, `main`.`Item`.`name`, `main`.`Item`.`categoryId`, `main`.`Item`.`unitId`, `main`.`Item`.`brand`, `main`.`Item`.`specification`, `main`.`Item`.`storageLocation`, `main`.`Item`.`minStock`, `main`.`Item`.`maxStock`, `main`.`Item`.`currentStock`, `main`.`Item`.`unitPrice`, `main`.`Item`.`isActive`, `main`.`Item`.`photo`, `main`.`Item`.`notes`, `main`.`Item`.`createdAt`, `main`.`Item`.`updatedAt` FROM `main`.`Item` WHERE `main`.`Item`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Item`.`id` FROM `main`.`Item` WHERE (`main`.`Item`.`code` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`Item` (`id`, `code`, `name`, `categoryId`, `unitId`, `brand`, `minStock`, `maxStock`, `currentStock`, `unitPrice`, `isActive`, `createdAt`, `updatedAt`) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`Item`.`id`, `main`.`Item`.`code`, `main`.`Item`.`barcode`, `main`.`Item`.`name`, `main`.`Item`.`categoryId`, `main`.`Item`.`unitId`, `main`.`Item`.`brand`, `main`.`Item`.`specification`, `main`.`Item`.`storageLocation`, `main`.`Item`.`minStock`, `main`.`Item`.`maxStock`, `main`.`Item`.`currentStock`, `main`.`Item`.`unitPrice`, `main`.`Item`.`isActive`, `main`.`Item`.`photo`, `main`.`Item`.`notes`, `main`.`Item`.`createdAt`, `main`.`Item`.`updatedAt` FROM `main`.`Item` WHERE `main`.`Item`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Item`.`id` FROM `main`.`Item` WHERE (`main`.`Item`.`code` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`Item` (`id`, `code`, `name`, `categoryId`, `unitId`, `brand`, `minStock`, `maxStock`, `currentStock`, `unitPrice`, `isActive`, `createdAt`, `updatedAt`) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`Item`.`id`, `main`.`Item`.`code`, `main`.`Item`.`barcode`, `main`.`Item`.`name`, `main`.`Item`.`categoryId`, `main`.`Item`.`unitId`, `main`.`Item`.`brand`, `main`.`Item`.`specification`, `main`.`Item`.`storageLocation`, `main`.`Item`.`minStock`, `main`.`Item`.`maxStock`, `main`.`Item`.`currentStock`, `main`.`Item`.`unitPrice`, `main`.`Item`.`isActive`, `main`.`Item`.`photo`, `main`.`Item`.`notes`, `main`.`Item`.`createdAt`, `main`.`Item`.`updatedAt` FROM `main`.`Item` WHERE `main`.`Item`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Item`.`id` FROM `main`.`Item` WHERE (`main`.`Item`.`code` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`Item` (`id`, `code`, `name`, `categoryId`, `unitId`, `brand`, `minStock`, `maxStock`, `currentStock`, `unitPrice`, `isActive`, `createdAt`, `updatedAt`) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`Item`.`id`, `main`.`Item`.`code`, `main`.`Item`.`barcode`, `main`.`Item`.`name`, `main`.`Item`.`categoryId`, `main`.`Item`.`unitId`, `main`.`Item`.`brand`, `main`.`Item`.`specification`, `main`.`Item`.`storageLocation`, `main`.`Item`.`minStock`, `main`.`Item`.`maxStock`, `main`.`Item`.`currentStock`, `main`.`Item`.`unitPrice`, `main`.`Item`.`isActive`, `main`.`Item`.`photo`, `main`.`Item`.`notes`, `main`.`Item`.`createdAt`, `main`.`Item`.`updatedAt` FROM `main`.`Item` WHERE `main`.`Item`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Item`.`id` FROM `main`.`Item` WHERE (`main`.`Item`.`code` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`Item` (`id`, `code`, `name`, `categoryId`, `unitId`, `brand`, `minStock`, `maxStock`, `currentStock`, `unitPrice`, `isActive`, `createdAt`, `updatedAt`) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`Item`.`id`, `main`.`Item`.`code`, `main`.`Item`.`barcode`, `main`.`Item`.`name`, `main`.`Item`.`categoryId`, `main`.`Item`.`unitId`, `main`.`Item`.`brand`, `main`.`Item`.`specification`, `main`.`Item`.`storageLocation`, `main`.`Item`.`minStock`, `main`.`Item`.`maxStock`, `main`.`Item`.`currentStock`, `main`.`Item`.`unitPrice`, `main`.`Item`.`isActive`, `main`.`Item`.`photo`, `main`.`Item`.`notes`, `main`.`Item`.`createdAt`, `main`.`Item`.`updatedAt` FROM `main`.`Item` WHERE `main`.`Item`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Item`.`id` FROM `main`.`Item` WHERE (`main`.`Item`.`code` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`Item` (`id`, `code`, `name`, `categoryId`, `unitId`, `brand`, `minStock`, `maxStock`, `currentStock`, `unitPrice`, `isActive`, `createdAt`, `updatedAt`) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`Item`.`id`, `main`.`Item`.`code`, `main`.`Item`.`barcode`, `main`.`Item`.`name`, `main`.`Item`.`categoryId`, `main`.`Item`.`unitId`, `main`.`Item`.`brand`, `main`.`Item`.`specification`, `main`.`Item`.`storageLocation`, `main`.`Item`.`minStock`, `main`.`Item`.`maxStock`, `main`.`Item`.`currentStock`, `main`.`Item`.`unitPrice`, `main`.`Item`.`isActive`, `main`.`Item`.`photo`, `main`.`Item`.`notes`, `main`.`Item`.`createdAt`, `main`.`Item`.`updatedAt` FROM `main`.`Item` WHERE `main`.`Item`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Item`.`id` FROM `main`.`Item` WHERE (`main`.`Item`.`code` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`Item` (`id`, `code`, `name`, `categoryId`, `unitId`, `brand`, `minStock`, `maxStock`, `currentStock`, `unitPrice`, `isActive`, `createdAt`, `updatedAt`) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`Item`.`id`, `main`.`Item`.`code`, `main`.`Item`.`barcode`, `main`.`Item`.`name`, `main`.`Item`.`categoryId`, `main`.`Item`.`unitId`, `main`.`Item`.`brand`, `main`.`Item`.`specification`, `main`.`Item`.`storageLocation`, `main`.`Item`.`minStock`, `main`.`Item`.`maxStock`, `main`.`Item`.`currentStock`, `main`.`Item`.`unitPrice`, `main`.`Item`.`isActive`, `main`.`Item`.`photo`, `main`.`Item`.`notes`, `main`.`Item`.`createdAt`, `main`.`Item`.`updatedAt` FROM `main`.`Item` WHERE `main`.`Item`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+prisma:query BEGIN IMMEDIATE
+prisma:query SELECT `main`.`Item`.`id` FROM `main`.`Item` WHERE (`main`.`Item`.`code` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`Item` (`id`, `code`, `name`, `categoryId`, `unitId`, `brand`, `minStock`, `maxStock`, `currentStock`, `unitPrice`, `isActive`, `createdAt`, `updatedAt`) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?) RETURNING `id` AS `id`
+prisma:query SELECT `main`.`Item`.`id`, `main`.`Item`.`code`, `main`.`Item`.`barcode`, `main`.`Item`.`name`, `main`.`Item`.`categoryId`, `main`.`Item`.`unitId`, `main`.`Item`.`brand`, `main`.`Item`.`specification`, `main`.`Item`.`storageLocation`, `main`.`Item`.`minStock`, `main`.`Item`.`maxStock`, `main`.`Item`.`currentStock`, `main`.`Item`.`unitPrice`, `main`.`Item`.`isActive`, `main`.`Item`.`photo`, `main`.`Item`.`notes`, `main`.`Item`.`createdAt`, `main`.`Item`.`updatedAt` FROM `main`.`Item` WHERE `main`.`Item`.`id` = ? LIMIT ? OFFSET ?
+prisma:query COMMIT
+Seed completed successfully!
