@@ -54,7 +54,8 @@ function getStatusBadge(status: string) {
   }
 }
 
-function formatRupiah(val: number) {
+function formatRupiah(val: number | undefined | null) {
+  if (val == null || isNaN(val)) return 'Rp 0'
   return 'Rp ' + val.toLocaleString('id-ID')
 }
 
@@ -102,7 +103,7 @@ export function ReportsStockPage() {
       const res = await fetch(`/api/reports?${params.toString()}`)
       if (!res.ok) throw new Error('Gagal memuat data')
       const json = await res.json()
-      setData(json.data ?? json)
+      setData(Array.isArray(json) ? json : (json.data ?? []))
     } catch {
       toast.error('Gagal memuat laporan stok')
     } finally {
@@ -126,8 +127,8 @@ export function ReportsStockPage() {
 
   const totals = data.reduce(
     (acc, item) => {
-      acc.totalStock += item.currentStock
-      acc.totalValue += item.currentStock * item.unitPrice
+      acc.totalStock += item.currentStock ?? 0
+      acc.totalValue += (item.currentStock ?? 0) * (item.unitPrice ?? 0)
       return acc
     },
     { totalStock: 0, totalValue: 0 },
@@ -222,7 +223,7 @@ export function ReportsStockPage() {
                     </TableRow>
                   ) : (
                     data.map((item) => {
-                      const totalValue = item.currentStock * item.unitPrice
+                      const totalValue = (item.currentStock ?? 0) * (item.unitPrice ?? 0)
                       return (
                         <TableRow key={item.id} className="hover:bg-slate-50/50">
                           <TableCell className="font-mono text-xs text-slate-600">{item.code}</TableCell>

@@ -26,10 +26,11 @@ interface RequestReport {
   id: string
   code: string
   date: string
-  requesterName: string
+  applicantName: string
   workUnitName: string
   status: string
   itemCount: number
+  purpose: string
 }
 
 interface SelectOption {
@@ -112,7 +113,7 @@ export function ReportsRequestsPage() {
       const res = await fetch(`/api/reports?${params.toString()}`)
       if (!res.ok) throw new Error('Gagal memuat data')
       const json = await res.json()
-      setData(json.data ?? json)
+      setData(Array.isArray(json) ? json : (json.data ?? []))
     } catch {
       toast.error('Gagal memuat laporan permintaan')
     } finally {
@@ -142,7 +143,7 @@ export function ReportsRequestsPage() {
     {} as Record<string, number>,
   )
 
-  const totalItems = data.reduce((acc, item) => acc + item.itemCount, 0)
+  const totalItems = data.reduce((acc, item) => acc + (item.itemCount ?? 0), 0)
 
   const handleExport = () => {
     toast.info('Fitur export akan segera tersedia')
@@ -307,7 +308,7 @@ export function ReportsRequestsPage() {
                         <TableCell className="text-slate-600">
                           {item.date ? format(new Date(item.date), 'dd/MM/yyyy') : '-'}
                         </TableCell>
-                        <TableCell className="font-medium text-slate-900">{item.requesterName ?? '-'}</TableCell>
+                        <TableCell className="font-medium text-slate-900">{item.applicantName ?? '-'}</TableCell>
                         <TableCell className="text-slate-600">{item.workUnitName ?? '-'}</TableCell>
                         <TableCell>{getStatusBadge(item.status)}</TableCell>
                         <TableCell className="text-right font-semibold">{item.itemCount}</TableCell>

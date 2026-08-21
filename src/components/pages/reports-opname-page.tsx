@@ -77,7 +77,7 @@ export function ReportsOpnamePage() {
       const res = await fetch('/api/reports?type=opname')
       if (!res.ok) throw new Error('Gagal memuat data')
       const json = await res.json()
-      setData(json.data ?? json)
+      setData(Array.isArray(json) ? json : (json.data ?? []))
     } catch {
       toast.error('Gagal memuat laporan stock opname')
     } finally {
@@ -91,8 +91,8 @@ export function ReportsOpnamePage() {
 
   const totals = data.reduce(
     (acc, item) => {
-      acc.totalItems += item.itemCount
-      acc.totalDifference += item.totalDifference
+      acc.totalItems += item.itemCount ?? 0
+      acc.totalDifference += item.totalDifference ?? 0
       return acc
     },
     { totalItems: 0, totalDifference: 0 },

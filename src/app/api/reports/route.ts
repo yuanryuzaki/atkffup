@@ -5,13 +5,17 @@ export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url)
     const type = searchParams.get('type') || 'stock'
-    const startDate = searchParams.get('startDate') || ''
-    const endDate = searchParams.get('endDate') || ''
+    const dateFrom = searchParams.get('dateFrom') || searchParams.get('startDate') || ''
+    const dateTo = searchParams.get('dateTo') || searchParams.get('endDate') || ''
     const categoryId = searchParams.get('categoryId') || ''
+    const supplierId = searchParams.get('supplierId') || ''
+    const workUnitId = searchParams.get('workUnitId') || ''
+    const status = searchParams.get('status') || ''
+    const search = searchParams.get('search') || ''
 
     const dateFilter: Record<string, unknown> = {}
-    if (startDate) dateFilter.gte = new Date(startDate)
-    if (endDate) dateFilter.lte = new Date(endDate)
+    if (dateFrom) dateFilter.gte = new Date(dateFrom)
+    if (dateTo) dateFilter.lte = new Date(dateTo + 'T23:59:59')
 
     if (type === 'stock') {
       const where: Record<string, unknown> = { isActive: true }
@@ -30,7 +34,19 @@ export async function GET(request: NextRequest) {
         } else if (item.currentStock <= item.minStock) {
           stockStatus = 'MINIMUM'
         }
-        return { ...item, stockStatus }
+        return {
+          id: item.id,
+          code: item.code,
+          name: item.name,
+          categoryName: item.category?.name ?? '-',
+          unitName: item.unit?.name ?? '-',
+          currentStock: item.currentStock,
+          minStock: item.minStock,
+          maxStock: item.maxStock,
+          unitPrice: item.unitPrice,
+          totalValue: item.currentStock * item.unitPrice,
+          stockStatus,
+        }
       })
 
       return NextResponse.json(itemsWithStatus)
@@ -39,6 +55,8 @@ export async function GET(request: NextRequest) {
     if (type === 'stock-in') {
       const where: Record<string, unknown> = {}
       if (Object.keys(dateFilter).length > 0) where.date = dateFilter
+      if (supplierId) where.supplierId = supplierId
+      if (search) where.transactionNo = { contains: search }
 
       const records = await db.stockIn.findMany({
         where,
@@ -46,16 +64,29 @@ export async function GET(request: NextRequest) {
         include: {
           supplier: { select: { name: true } },
           user: { select: { name: true } },
-          details: { include: { item: { select: { name: true, code: true, unit: { select: { name: true } } } } } },
+          details: { select: { id: true } },
         },
         take: 200,
       })
-      return NextResponse.json(records)
+
+      const data = records.map((r) => ({
+        id: r.id,
+        code: r.transactionNo,
+        date: r.date.toISOString(),
+        supplierName: r.supplier?.name ?? '-',
+        invoiceNumber: r.invoiceNo ?? '-',
+        itemCount: r.details.length,
+        totalValue: r.totalAmount,
+        userName: r.user?.name ?? '-',
+      }))
+
+      return NextResponse.json(data)
     }
 
     if (type === 'stock-out') {
       const where: Record<string, unknown> = {}
       if (Object.keys(dateFilter).length > 0) where.date = dateFilter
+      if (workUnitId) where.workUnitId = workUnitId
 
       const records = await db.distribution.findMany({
         where,
@@ -64,16 +95,29 @@ export async function GET(request: NextRequest) {
           request: { include: { user: { select: { name: true } } } },
           user: { select: { name: true } },
           workUnit: { select: { name: true } },
-          details: { include: { item: { select: { name: true, code: true, unit: { select: { name: true } } } } } },
+          details: { select: { id: true } },
         },
         take: 200,
       })
-      return NextResponse.json(records)
+
+      const data = records.map((r) => ({
+        id: r.id,
+        code: r.distributionNo,
+        date: r.date.toISOString(),
+        workUnitName: r.workUnit?.name ?? '-',
+        applicantName: r.request?.user?.name ?? '-',
+        itemCount: r.details.length,
+        userName: r.user?.name ?? '-',
+      }))
+
+      return NextResponse.json(data)
     }
 
     if (type === 'requests') {
       const where: Record<string, unknown> = {}
       if (Object.keys(dateFilter).length > 0) where.date = dateFilter
+      if (workUnitId) where.workUnitId = workUnitId
+      if (status) where.status = status
 
       const records = await db.request.findMany({
         where,
@@ -81,32 +125,54 @@ export async function GET(request: NextRequest) {
         include: {
           user: { select: { name: true } },
           workUnit: { select: { name: true } },
-          details: { include: { item: { select: { name: true, code: true } } } },
+          details: { select: { id: true } },
         },
         take: 200,
       })
-      return NextResponse.json(records)
+
+      const data = records.map((r) => ({
+        id: r.id,
+        code: r.requestNo,
+        date: r.date.toISOString(),
+        applicantName: r.user?.name ?? '-',
+        workUnitName: r.workUnit?.name ?? '-',
+        status: r.status,
+        itemCount: r.details.length,
+        purpose: r.purpose,
+      }))
+
+      return NextResponse.json(data)
     }
 
     if (type === 'usage') {
-      const txWhere: Record<string, unknown> = { type: 'OUT' }
-      if (Object.keys(dateFilter).length > 0) txWhere.createdAt = dateFilter
+      const distWhere: Record<string, unknown> = {}
+      if (Object.keys(dateFilter).length > 0) distWhere.date = dateFilter
 
-      const topItems = await db.stockTransaction.groupBy({
+      const topItems = await db.distributionDetail.groupBy({
         by: ['itemId'],
-        where: txWhere,
-        _sum: { quantity: true },
-        orderBy: { _sum: { quantity: 'desc' } },
+        where: distWhere,
+        _sum: { givenQty: true },
+        orderBy: { _sum: { givenQty: 'desc' } },
         take: 20,
       })
       const topItemsData = []
       for (const ti of topItems) {
-        const item = await db.item.findUnique({ where: { id: ti.itemId }, include: { category: true, unit: true } })
-        if (item) topItemsData.push({ ...item, totalUsed: ti._sum.quantity || 0 })
+        const item = await db.item.findUnique({
+          where: { id: ti.itemId },
+          include: { category: true, unit: true },
+        })
+        if (item) {
+          topItemsData.push({
+            id: item.id,
+            name: item.name,
+            code: item.code,
+            categoryName: item.category?.name ?? '-',
+            totalUsed: ti._sum.givenQty || 0,
+            unitPrice: item.unitPrice,
+            totalValue: (ti._sum.givenQty || 0) * item.unitPrice,
+          })
+        }
       }
-
-      const distWhere: Record<string, unknown> = {}
-      if (Object.keys(dateFilter).length > 0) distWhere.date = dateFilter
 
       const topUnits = await db.distribution.groupBy({
         by: ['workUnitId'],
@@ -118,10 +184,40 @@ export async function GET(request: NextRequest) {
       const topUnitsData = []
       for (const tu of topUnits) {
         const wu = await db.workUnit.findUnique({ where: { id: tu.workUnitId } })
-        if (wu) topUnitsData.push({ ...wu, totalDistributions: tu._count })
+        if (wu) {
+          topUnitsData.push({
+            id: wu.id,
+            name: wu.name,
+            code: wu.code,
+            totalDistributions: tu._count,
+          })
+        }
       }
 
       return NextResponse.json({ topItems: topItemsData, topUnits: topUnitsData })
+    }
+
+    if (type === 'opname') {
+      const records = await db.stockOpname.findMany({
+        orderBy: { date: 'desc' },
+        include: {
+          user: { select: { name: true } },
+          details: { select: { id: true, difference: true } },
+        },
+        take: 200,
+      })
+
+      const data = records.map((r) => ({
+        id: r.id,
+        code: r.opnameNo,
+        date: r.date.toISOString(),
+        userName: r.user?.name ?? '-',
+        itemCount: r.details.length,
+        totalDifference: r.details.reduce((s, d) => s + d.difference, 0),
+        status: r.status,
+      }))
+
+      return NextResponse.json(data)
     }
 
     return NextResponse.json({ error: 'Tipe laporan tidak dikenal' }, { status: 400 })

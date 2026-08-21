@@ -26,7 +26,7 @@ interface StockOutReport {
   code: string
   date: string
   workUnitName: string
-  requesterName: string
+  applicantName: string
   itemCount: number
   userName: string
 }
@@ -91,7 +91,7 @@ export function ReportsStockOutPage() {
       const res = await fetch(`/api/reports?${params.toString()}`)
       if (!res.ok) throw new Error('Gagal memuat data')
       const json = await res.json()
-      setData(json.data ?? json)
+      setData(Array.isArray(json) ? json : (json.data ?? []))
     } catch {
       toast.error('Gagal memuat laporan barang keluar')
     } finally {
@@ -113,7 +113,7 @@ export function ReportsStockOutPage() {
 
   // ── Summary ────────────────────────────────────────────────────────
 
-  const totalItems = data.reduce((acc, item) => acc + item.itemCount, 0)
+  const totalItems = data.reduce((acc, item) => acc + (item.itemCount ?? 0), 0)
 
   const handleExport = () => {
     toast.info('Fitur export akan segera tersedia')
@@ -222,7 +222,7 @@ export function ReportsStockOutPage() {
                           {item.date ? format(new Date(item.date), 'dd/MM/yyyy') : '-'}
                         </TableCell>
                         <TableCell className="font-medium text-slate-900">{item.workUnitName ?? '-'}</TableCell>
-                        <TableCell className="text-slate-600">{item.requesterName ?? '-'}</TableCell>
+                        <TableCell className="text-slate-600">{item.applicantName ?? '-'}</TableCell>
                         <TableCell className="text-right font-semibold">{item.itemCount}</TableCell>
                         <TableCell className="text-slate-600">{item.userName ?? '-'}</TableCell>
                       </TableRow>

@@ -39,7 +39,8 @@ interface SelectOption {
 
 // ── Helpers ──────────────────────────────────────────────────────────────
 
-function formatRupiah(val: number) {
+function formatRupiah(val: number | undefined | null) {
+  if (val == null) return '-'
   return 'Rp ' + val.toLocaleString('id-ID')
 }
 
@@ -96,7 +97,7 @@ export function ReportsStockInPage() {
       const res = await fetch(`/api/reports?${params.toString()}`)
       if (!res.ok) throw new Error('Gagal memuat data')
       const json = await res.json()
-      setData(json.data ?? json)
+      setData(Array.isArray(json) ? json : json.data ?? [])
     } catch {
       toast.error('Gagal memuat laporan barang masuk')
     } finally {

@@ -16,12 +16,19 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 // ── Types ────────────────────────────────────────────────────────────────
 
 interface UsageItem {
-  itemName: string
-  totalQty: number
+  id: string
+  name: string
+  code: string
+  categoryName: string
+  totalUsed: number
+  unitPrice: number
+  totalValue: number
 }
 
 interface UsageUnit {
-  unitName: string
+  id: string
+  name: string
+  code: string
   totalDistributions: number
 }
 
@@ -66,8 +73,9 @@ export function ReportsUsagePage() {
       const res = await fetch('/api/reports?type=usage')
       if (!res.ok) throw new Error('Gagal memuat data')
       const json = await res.json()
-      setItemsData(json.items ?? json.topItems ?? [])
-      setUnitsData(json.units ?? json.topUnits ?? [])
+      const payload = Array.isArray(json) ? {} : (json.data ?? json)
+      setItemsData(Array.isArray(payload?.topItems) ? payload.topItems : [])
+      setUnitsData(Array.isArray(payload?.topUnits) ? payload.topUnits : [])
     } catch {
       toast.error('Gagal memuat laporan penggunaan')
     } finally {
@@ -131,8 +139,8 @@ export function ReportsUsagePage() {
                         itemsData.map((item, idx) => (
                           <TableRow key={idx} className="hover:bg-slate-50/50">
                             <TableCell className="text-center text-slate-500">{idx + 1}</TableCell>
-                            <TableCell className="font-medium text-slate-900">{item.itemName}</TableCell>
-                            <TableCell className="text-right font-semibold">{item.totalQty.toLocaleString('id-ID')}</TableCell>
+                            <TableCell className="font-medium text-slate-900">{item.name ?? '-'}</TableCell>
+                            <TableCell className="text-right font-semibold">{(item.totalUsed ?? 0).toLocaleString('id-ID')}</TableCell>
                           </TableRow>
                         ))
                       )}
@@ -171,8 +179,8 @@ export function ReportsUsagePage() {
                         unitsData.map((unit, idx) => (
                           <TableRow key={idx} className="hover:bg-slate-50/50">
                             <TableCell className="text-center text-slate-500">{idx + 1}</TableCell>
-                            <TableCell className="font-medium text-slate-900">{unit.unitName}</TableCell>
-                            <TableCell className="text-right font-semibold">{unit.totalDistributions.toLocaleString('id-ID')}</TableCell>
+                            <TableCell className="font-medium text-slate-900">{unit.name ?? '-'}</TableCell>
+                            <TableCell className="text-right font-semibold">{(unit.totalDistributions ?? 0).toLocaleString('id-ID')}</TableCell>
                           </TableRow>
                         ))
                       )}
