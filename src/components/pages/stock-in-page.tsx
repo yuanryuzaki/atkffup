@@ -22,6 +22,7 @@ import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
+import { useAppStore } from '@/lib/store'
 
 // ── Types ────────────────────────────────────────────────────────────────
 
@@ -110,6 +111,7 @@ function StockInSkeleton() {
 // ── Main Component ───────────────────────────────────────────────────────
 
 export function StockInPage() {
+  const { user } = useAppStore()
   const [data, setData] = useState<StockInRecord[]>([])
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState('')
@@ -209,6 +211,7 @@ export function StockInPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...header,
+          userId: user?.id,
           details: validRows.map((r) => ({
             itemId: r.itemId,
             quantity: r.quantity,
