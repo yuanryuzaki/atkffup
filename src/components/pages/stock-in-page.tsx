@@ -45,10 +45,15 @@ interface StockInDetail {
   id: string
   stockInId: string
   itemId: string
-  itemName?: string
   quantity: number
   unitPrice: number
   subtotal: number
+  item?: {
+    id: string
+    name: string
+    code: string
+    unit?: { name: string }
+  }
 }
 
 interface SelectOption {
@@ -569,7 +574,11 @@ export function StockInPage() {
                       {viewDetails.map((d, idx) => (
                         <TableRow key={d.id}>
                           <TableCell className="text-slate-500">{idx + 1}</TableCell>
-                          <TableCell className="font-medium">{d.itemName ?? d.itemId}</TableCell>
+                          <TableCell className="font-medium">
+                            <span className="font-mono text-xs text-slate-500">{d.item?.code ?? ''}</span>
+                            {' — '}
+                            {d.item?.name ?? d.itemId}
+                          </TableCell>
                           <TableCell className="text-right">{d.quantity}</TableCell>
                           <TableCell className="text-right">{formatCurrency(d.unitPrice)}</TableCell>
                           <TableCell className="text-right font-semibold">{formatCurrency(d.subtotal)}</TableCell>
