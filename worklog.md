@@ -113,3 +113,23 @@ Stage Summary:
 - Jumlah field is 160px wide (was 112px in Stock In, 120px inline in Request)
 - New "User" role available in User Management with basic permissions
 - Sample user account: user@simpatik.id / user123
+
+---
+Task ID: 10
+Agent: Main
+Task: Perbesar Box Pop Up Distribusi + Tambah Menu Setting Aplikasi
+
+Work Log:
+- Updated distributions-page.tsx: Both Distribution dialog and View Detail dialog changed to responsive auto-width (`w-auto min-w-[95vw] sm:min-w-[90vw] lg:min-w-[800px] max-w-[95vw]`); detail table area increased from `max-h-64` to `max-h-[50vh]`; column widths widened (Diminta/Disetujui w-32, Diberikan w-40, Stok w-32); Diberikan input changed from fixed `w-24` to `w-full` for full-width
+- Added `AppSetting` model to prisma/schema.prisma with fields: appName, institutionName, logoUrl, version, developer; ran `db:push` successfully
+- Created `/api/settings` route with GET (returns/creates first row) and PUT (upsert settings)
+- Created `settings-page.tsx` with 3 card sections: Identitas Aplikasi (Nama Aplikasi, Nama Instansi), Logo Instansi (URL + preview), Informasi Teknis (Versi, Developer); includes dark preview header card and dual Save buttons
+- Updated app-shell.tsx: Replaced SettingsPlaceholder with real SettingsPage import and PAGE_MAP entry
+- Updated sidebar.tsx: Added Settings icon import and 'Setting Aplikasi' menu item under Sistem section
+- ESLint clean, browser-verified both features
+
+Stage Summary:
+- Distribution dialogs now auto-size responsively (same pattern as Stock In / Request forms)
+- New "Setting Aplikasi" page available under Sistem menu with Nama Aplikasi, Logo Instansi, Versi, Developer settings
+- API supports GET/PUT for persistent settings in SQLite via AppSetting model
+- Preview header shows how the app name and logo would appear in the sidebar

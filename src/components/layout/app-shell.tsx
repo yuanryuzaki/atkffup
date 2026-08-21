@@ -29,6 +29,7 @@ import { UsersPage } from '@/components/pages/users-page'
 import { RolesPage } from '@/components/pages/roles-page'
 import { AuditLogPage } from '@/components/pages/audit-log-page'
 import { NotificationsPage } from '@/components/pages/notifications-page'
+import { SettingsPage } from '@/components/pages/settings-page'
 
 const PAGE_MAP: Record<PageKey, React.ComponentType> = {
   dashboard: DashboardPage,
@@ -58,7 +59,7 @@ const PAGE_MAP: Record<PageKey, React.ComponentType> = {
   roles: RolesPage,
   'audit-log': AuditLogPage,
   notifications: NotificationsPage,
-  settings: SettingsPlaceholder,
+  settings: SettingsPage,
 }
 
 function StockOutPlaceholder() {
@@ -66,15 +67,6 @@ function StockOutPlaceholder() {
     <div className="p-6">
       <h2 className="text-xl font-semibold">Barang Keluar</h2>
       <p className="text-muted-foreground mt-2">Barang keluar tercatat melalui modul Distribusi.</p>
-    </div>
-  )
-}
-
-function SettingsPlaceholder() {
-  return (
-    <div className="p-6">
-      <h2 className="text-xl font-semibold">Pengaturan</h2>
-      <p className="text-muted-foreground mt-2">Halaman pengaturan sistem.</p>
     </div>
   )
 }

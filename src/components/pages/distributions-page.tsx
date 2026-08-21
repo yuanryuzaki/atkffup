@@ -348,7 +348,7 @@ export function DistributionsPage() {
 
       {/* Distribution Dialog */}
       <Dialog open={distOpen} onOpenChange={setDistOpen}>
-        <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
+        <DialogContent className="w-auto min-w-[95vw] sm:min-w-[90vw] lg:min-w-[800px] max-w-[95vw] max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>Distribusi: {selectedReq?.requestNo}</DialogTitle>
           </DialogHeader>
@@ -383,16 +383,16 @@ export function DistributionsPage() {
               {/* Items Table */}
               <div>
                 <h4 className="text-sm font-semibold text-slate-700 mb-2">Detail Barang</h4>
-                <div className="max-h-64 overflow-y-auto [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-300">
+                <div className="max-h-[50vh] overflow-y-auto [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-300">
                   <Table>
                     <TableHeader>
                       <TableRow className="bg-slate-50">
                         <TableHead className="w-8">#</TableHead>
                         <TableHead>Nama Barang</TableHead>
-                        <TableHead className="w-28 text-right">Diminta</TableHead>
-                        <TableHead className="w-28 text-right">Disetujui</TableHead>
-                        <TableHead className="w-36 text-right">Diberikan</TableHead>
-                        <TableHead className="w-28 text-right">Stok Tersedia</TableHead>
+                        <TableHead className="w-32 text-right">Diminta</TableHead>
+                        <TableHead className="w-32 text-right">Disetujui</TableHead>
+                        <TableHead className="w-40 text-right">Diberikan</TableHead>
+                        <TableHead className="w-32 text-right">Stok Tersedia</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -417,7 +417,7 @@ export function DistributionsPage() {
                                 min={0}
                                 value={given || ''}
                                 onChange={(e) => updateGivenQty(d.item.id, Number(e.target.value))}
-                                className={`w-24 h-8 text-right ml-auto ${isOver ? 'border-red-500 bg-red-50' : ''}`}
+                                className={`w-full h-8 text-right ${isOver ? 'border-red-500 bg-red-50' : ''}`}
                               />
                               {isOver && (
                                 <p className="text-xs text-red-600 mt-1 flex items-center gap-1">
@@ -475,7 +475,7 @@ export function DistributionsPage() {
 
       {/* View Distribution Detail Dialog */}
       <Dialog open={viewOpen} onOpenChange={setViewOpen}>
-        <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+        <DialogContent className="w-auto min-w-[95vw] sm:min-w-[90vw] lg:min-w-[700px] max-w-[95vw] max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>{viewData?.distributionNo}</DialogTitle>
           </DialogHeader>

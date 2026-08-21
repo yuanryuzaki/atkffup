@@ -339,3 +339,14 @@ model AuditLog {
   createdAt     DateTime @default(now())
   user          User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
 }
+
+model AppSetting {
+  id            String   @id @default(cuid())
+  appName       String   @default("SIMPATIK")
+  institutionName String @default("Universitas Contoh")
+  logoUrl       String   @default("")
+  version       String   @default("1.0.0")
+  developer     String   @default("")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
