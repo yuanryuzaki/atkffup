@@ -90,7 +90,7 @@ export function StockCardPage() {
       const res = await fetch(`/api/stock-card?itemId=${selectedItemId}`)
       if (!res.ok) throw new Error('Gagal memuat kartu stok')
       const json = await res.json()
-      setData(json.data ?? json)
+      setData(Array.isArray(json.transactions) ? json.transactions : Array.isArray(json) ? json : [])
     } catch {
       toast.error('Gagal memuat kartu stok')
     } finally {
