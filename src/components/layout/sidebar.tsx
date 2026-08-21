@@ -91,7 +91,9 @@ export function Sidebar() {
 
   const handleNavigate = (key: PageKey) => {
     setCurrentPage(key)
-    setSidebarOpen(false)
+    if (window.innerWidth < 1024) {
+      setSidebarOpen(false)
+    }
   }
 
   const isActive = (key: PageKey) => currentPage === key
