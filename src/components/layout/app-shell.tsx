@@ -85,9 +85,19 @@ function PageRouter() {
 }
 
 export function AppShell() {
-  const { isAuthenticated, user, setSidebarOpen } = useAppStore()
+  const { isAuthenticated, user, setUser, setSidebarOpen } = useAppStore()
 
+  // Safe because this component is loaded with ssr: false
   useEffect(() => {
+    const saved = localStorage.getItem('atk_user')
+    if (saved) {
+      try {
+        setUser(JSON.parse(saved))
+      } catch {
+        localStorage.removeItem('atk_user')
+      }
+    }
+
     const handleResize = () => {
       if (window.innerWidth >= 1024) {
         setSidebarOpen(true)
@@ -96,7 +106,7 @@ export function AppShell() {
     handleResize()
     window.addEventListener('resize', handleResize)
     return () => window.removeEventListener('resize', handleResize)
-  }, [setSidebarOpen])
+  }, [setUser, setSidebarOpen])
 
   if (!isAuthenticated || !user) {
     return <LoginPage />

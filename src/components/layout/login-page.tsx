@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { useAppStore } from '@/lib/store'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -16,18 +16,6 @@ export function LoginPage() {
   const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
-
-  useEffect(() => {
-    const saved = localStorage.getItem('atk_user')
-    if (saved) {
-      try {
-        const userData = JSON.parse(saved)
-        setUser(userData)
-      } catch {
-        localStorage.removeItem('atk_user')
-      }
-    }
-  }, [setUser])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
