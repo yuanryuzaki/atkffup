@@ -181,7 +181,9 @@ export function StockCardPage() {
                     ) : (
                       data.map((entry, idx) => (
                         <TableRow key={idx} className="hover:bg-slate-50/50">
-                          <TableCell className="text-slate-700">{format(new Date(entry.date), 'dd/MM/yyyy')}</TableCell>
+                          <TableCell className="text-slate-700">
+                            {entry.date ? (() => { try { return format(new Date(entry.date), 'dd/MM/yyyy') } catch { return entry.date } })() : '-'}
+                          </TableCell>
                           <TableCell>
                             <div className="flex items-center gap-2">
                               {entry.quantityIn > 0 ? (
