@@ -151,3 +151,23 @@ Stage Summary:
 - Root cause was stale Prisma client (not a code bug)
 - Both GET and PUT /api/settings endpoints confirmed working via API testing
 - No code changes needed in settings-page.tsx or route.ts — the frontend and API logic was correct all along
+
+---
+Task ID: 12
+Agent: Main
+Task: Sinkronkan Logo & Nama Aplikasi di Login Page + Sidebar, hapus demo
+
+Work Log:
+- Added `AppSettings` interface and `appSettings`/`setAppSettings` to Zustand store (`src/lib/store.ts`)
+- Created `fetchAppSettings()` helper function in store that fetches `/api/settings` once and caches result
+- Updated `login-page.tsx`: fetches settings on mount, shows `appName` as heading, `institutionName` as subtitle, logo from `logoUrl` (fallback to Package icon), removed demo account section entirely
+- Updated `sidebar.tsx`: fetches settings on mount, shows logo from `logoUrl` (fallback to Package icon), `appName` as sidebar header text, `version` in footer as `{appName} v{version}`
+- Fixed duplicate import bug in sidebar.tsx (merged two `useAppStore` imports into one)
+- Fixed stock-card-page.tsx: defensive date parsing with try/catch to prevent `RangeError: Invalid time value`
+- ESLint clean, browser-verified all changes
+
+Stage Summary:
+- Login Page: Shows logo + app name + institution name from Settings, demo accounts removed
+- Sidebar: Shows logo + app name in header, `{appName} v{version}` in footer — all synced from Settings
+- Settings stored in Zustand global store, fetched once via `fetchAppSettings()` helper
+- Changing settings in Setting Aplikasi page will reflect on next login/logout

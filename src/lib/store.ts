@@ -25,7 +25,20 @@ interface User {
   permissions: string[]
 }
 
+interface AppSettings {
+  id: string
+  appName: string
+  institutionName: string
+  logoUrl: string
+  version: string
+  developer: string
+}
+
 interface AppState {
+  // App Settings
+  appSettings: AppSettings | null
+  setAppSettings: (settings: AppSettings) => void
+
   // Navigation
   currentPage: PageKey
   setCurrentPage: (page: PageKey) => void
@@ -46,6 +59,9 @@ interface AppState {
 }
 
 export const useAppStore = create<AppState>((set) => ({
+  appSettings: null,
+  setAppSettings: (settings) => set({ appSettings: settings }),
+
   currentPage: 'dashboard',
   setCurrentPage: (page) => set({ currentPage: page, pageParams: {} }),
   pageParams: {},
@@ -62,4 +78,15 @@ export const useAppStore = create<AppState>((set) => ({
   setUnreadCount: (count) => set({ unreadCount: count }),
 }))
 
-export type { User, PageKey }
+export type { User, PageKey, AppSettings }
+
+// ── Helper: fetch app settings once and store ──────────────────────
+let _settingsFetched = false
+export function fetchAppSettings() {
+  if (_settingsFetched) return
+  _settingsFetched = true
+  fetch('/api/settings')
+    .then((r) => r.ok ? r.json() : null)
+    .then((data) => { if (data) useAppStore.getState().setAppSettings(data) })
+    .catch(() => { _settingsFetched = false })
+}

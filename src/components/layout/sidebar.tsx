@@ -1,6 +1,7 @@
 'use client'
 
-import { useAppStore, type PageKey } from '@/lib/store'
+import { useState, useEffect } from 'react'
+import { useAppStore, fetchAppSettings, type PageKey } from '@/lib/store'
 import { cn } from '@/lib/utils'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { Button } from '@/components/ui/button'
@@ -11,7 +12,6 @@ import {
   CheckCircle, Send, History, BarChart3, ArrowUpFromLine, TrendingUp,
   Users, Shield, ScrollText, Bell, ChevronDown, X, ChevronRight, Settings
 } from 'lucide-react'
-import { useState } from 'react'
 
 interface MenuItem {
   key: PageKey
@@ -80,7 +80,13 @@ const menuItems: MenuItem[] = [
 ]
 
 export function Sidebar() {
-  const { currentPage, setCurrentPage, sidebarOpen, setSidebarOpen } = useAppStore()
+  const { currentPage, setCurrentPage, sidebarOpen, setSidebarOpen, appSettings } = useAppStore()
+
+  useEffect(() => { fetchAppSettings() }, [])
+
+  const appName = appSettings?.appName || 'SIMPATIK'
+  const logoUrl = appSettings?.logoUrl
+  const version = appSettings?.version
   const [openMenus, setOpenMenus] = useState<Record<string, boolean>>({
     items: true,
     stock: true,
@@ -119,10 +125,19 @@ export function Sidebar() {
       >
         <div className="flex items-center justify-between h-16 px-4 border-b border-slate-700/50 shrink-0">
           <div className="flex items-center gap-2 overflow-hidden">
-            <div className="w-8 h-8 rounded-lg bg-emerald-600 flex items-center justify-center shrink-0">
-              <Package className="w-4 h-4" />
-            </div>
-            <span className="font-bold text-lg whitespace-nowrap">SIMPATIK</span>
+            {logoUrl ? (
+              <img
+                src={logoUrl}
+                alt={appName}
+                className="w-8 h-8 rounded-lg object-contain bg-white shrink-0"
+                onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }}
+              />
+            ) : (
+              <div className="w-8 h-8 rounded-lg bg-emerald-600 flex items-center justify-center shrink-0">
+                <Package className="w-4 h-4" />
+              </div>
+            )}
+            <span className="font-bold text-lg whitespace-nowrap">{appName}</span>
           </div>
           <Button
             variant="ghost"
@@ -198,7 +213,7 @@ export function Sidebar() {
         </ScrollArea>
 
         <div className="p-4 border-t border-slate-700/50 shrink-0">
-          <p className="text-xs text-slate-500 text-center">SIMPATIK v1.0</p>
+          <p className="text-xs text-slate-500 text-center">{appName}{version ? ` v${version}` : ''}</p>
         </div>
       </aside>
     </>

@@ -1,7 +1,7 @@
 'use client'
 
-import { useState } from 'react'
-import { useAppStore } from '@/lib/store'
+import { useState, useEffect } from 'react'
+import { useAppStore, fetchAppSettings } from '@/lib/store'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -10,12 +10,18 @@ import { Package, Eye, EyeOff } from 'lucide-react'
 import { toast } from 'sonner'
 
 export function LoginPage() {
-  const { setUser } = useAppStore()
+  const { setUser, appSettings } = useAppStore()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+
+  useEffect(() => { fetchAppSettings() }, [])
+
+  const appName = appSettings?.appName || 'SIMPATIK'
+  const institutionName = appSettings?.institutionName
+  const logoUrl = appSettings?.logoUrl
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -47,11 +53,22 @@ export function LoginPage() {
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-900 p-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-emerald-600 mb-4">
-            <Package className="w-8 h-8 text-white" />
-          </div>
-          <h1 className="text-3xl font-bold text-white">SIMPATIK</h1>
-          <p className="text-slate-400 mt-1">Sistem Informasi Manajemen Alat Tulis Kantor</p>
+          {logoUrl ? (
+            <img
+              src={logoUrl}
+              alt={appName}
+              className="w-16 h-16 rounded-2xl object-contain bg-white mx-auto mb-4"
+              onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }}
+            />
+          ) : (
+            <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-emerald-600 mb-4">
+              <Package className="w-8 h-8 text-white" />
+            </div>
+          )}
+          <h1 className="text-3xl font-bold text-white">{appName}</h1>
+          {institutionName && (
+            <p className="text-slate-400 mt-1">{institutionName}</p>
+          )}
         </div>
 
         <Card className="border-0 shadow-2xl">
@@ -101,10 +118,6 @@ export function LoginPage() {
                 {loading ? 'Memproses...' : 'Masuk'}
               </Button>
             </form>
-            <div className="mt-6 text-xs text-muted-foreground text-center space-y-1">
-              <p>Demo: <strong>admin@atk.ac.id</strong> / <strong>admin123</strong></p>
-              <p>Admin ATK: <strong>atk@atk.ac.id</strong> / <strong>atk123</strong></p>
-            </div>
           </CardContent>
         </Card>
       </div>
