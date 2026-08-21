@@ -419,7 +419,7 @@ export function MyRequestsPage() {
                   <TableRow className="bg-slate-50">
                     <TableHead className="w-8">#</TableHead>
                     <TableHead>Barang</TableHead>
-                    <TableHead className="w-28">Jumlah</TableHead>
+                    <TableHead style={{ minWidth: 120 }}>Jumlah</TableHead>
                     <TableHead className="min-w-40">Catatan</TableHead>
                     <TableHead className="w-16"> </TableHead>
                   </TableRow>
@@ -443,13 +443,14 @@ export function MyRequestsPage() {
                           </SelectContent>
                         </Select>
                       </TableCell>
-                      <TableCell>
+                      <TableCell style={{ minWidth: 120 }}>
                         <Input
                           type="number"
                           min={1}
                           value={row.quantity || ''}
                           onChange={(e) => updateRow(idx, 'quantity', Number(e.target.value))}
                           placeholder="0"
+                          className="w-full"
                         />
                       </TableCell>
                       <TableCell>

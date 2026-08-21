@@ -6,6 +6,7 @@ import { toast } from 'sonner'
 import {
   Search, FileDown, FileSpreadsheet, Printer, BarChart3,
 } from 'lucide-react'
+import { exportPDF, exportExcel, exportPrint, formatRupiah as formatRupiahUtil } from '@/lib/export-utils'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -57,6 +58,10 @@ function getStatusBadge(status: string) {
 function formatRupiah(val: number | undefined | null) {
   if (val == null || isNaN(val)) return 'Rp 0'
   return 'Rp ' + val.toLocaleString('id-ID')
+}
+
+function formatDate(val: unknown): string {
+  try { return new Date(val as string).toLocaleDateString('id-ID') } catch { return String(val ?? '') }
 }
 
 const fadeUp = { initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 } }
@@ -134,8 +139,47 @@ export function ReportsStockPage() {
     { totalStock: 0, totalValue: 0 },
   )
 
-  const handleExport = () => {
-    toast.info('Fitur export akan segera tersedia')
+  const exportColumns = [
+    { header: 'Kode', accessor: (row: any) => row.code ?? '', width: 24 },
+    { header: 'Nama', accessor: (row: any) => row.name ?? '', width: 50 },
+    { header: 'Kategori', accessor: (row: any) => row.categoryName ?? '' },
+    { header: 'Satuan', accessor: (row: any) => row.unitName ?? '' },
+    { header: 'Stok', accessor: (row: any) => row.currentStock ?? 0, width: 18 },
+    { header: 'Min Stok', accessor: (row: any) => row.minStock ?? 0, width: 18 },
+    { header: 'Harga Satuan', accessor: (row: any) => formatRupiahUtil(row.unitPrice), width: 32 },
+    { header: 'Nilai Total', accessor: (row: any) => formatRupiahUtil((row.currentStock ?? 0) * (row.unitPrice ?? 0)), width: 32 },
+    { header: 'Status', accessor: (row: any) => row.status ?? '', width: 18 },
+  ]
+
+  const exportConfig = {
+    title: 'Laporan Stok Barang ATK',
+    columns: exportColumns,
+    data: data as unknown as Record<string, unknown>[],
+    filename: 'laporan-stok',
+    summaryRow: {
+      'Kode': 'TOTAL',
+      'Nama': '',
+      'Kategori': '',
+      'Satuan': '',
+      'Stok': totals.totalStock,
+      'Min Stok': '',
+      'Harga Satuan': '',
+      'Nilai Total': formatRupiahUtil(totals.totalValue),
+      'Status': '',
+    } as Record<string, string | number>,
+  }
+
+  const handleExportPDF = () => {
+    if (data.length === 0) { toast.error('Tidak ada data untuk diekspor'); return }
+    exportPDF(exportConfig)
+  }
+  const handleExportExcel = () => {
+    if (data.length === 0) { toast.error('Tidak ada data untuk diekspor'); return }
+    exportExcel(exportConfig)
+  }
+  const handleExportPrint = () => {
+    if (data.length === 0) { toast.error('Tidak ada data untuk diekspor'); return }
+    exportPrint(exportConfig)
   }
 
   // ── Render ────────────────────────────────────────────────────────
@@ -179,13 +223,13 @@ export function ReportsStockPage() {
                 </SelectContent>
               </Select>
               <div className="flex gap-2 lg:ml-auto">
-                <Button variant="outline" size="sm" onClick={handleExport}>
+                <Button variant="outline" size="sm" onClick={handleExportPDF}>
                   <FileDown className="w-4 h-4 mr-1.5" />PDF
                 </Button>
-                <Button variant="outline" size="sm" onClick={handleExport}>
+                <Button variant="outline" size="sm" onClick={handleExportExcel}>
                   <FileSpreadsheet className="w-4 h-4 mr-1.5" />Excel
                 </Button>
-                <Button variant="outline" size="sm" onClick={handleExport}>
+                <Button variant="outline" size="sm" onClick={handleExportPrint}>
                   <Printer className="w-4 h-4 mr-1.5" />Print
                 </Button>
               </div>

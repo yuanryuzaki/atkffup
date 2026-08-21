@@ -7,6 +7,7 @@ import { format } from 'date-fns'
 import {
   Search, FileDown, FileSpreadsheet, Printer, FileText,
 } from 'lucide-react'
+import { exportPDF, exportExcel, exportPrint } from '@/lib/export-utils'
 import { Card, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -55,6 +56,10 @@ function getStatusBadge(status: string) {
     default:
       return <Badge variant="secondary">{status}</Badge>
   }
+}
+
+function formatDate(val: unknown): string {
+  try { return new Date(val as string).toLocaleDateString('id-ID') } catch { return String(val ?? '') }
 }
 
 const fadeUp = { initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 } }
@@ -145,8 +150,41 @@ export function ReportsRequestsPage() {
 
   const totalItems = data.reduce((acc, item) => acc + (item.itemCount ?? 0), 0)
 
-  const handleExport = () => {
-    toast.info('Fitur export akan segera tersedia')
+  const exportColumns = [
+    { header: 'No Permintaan', accessor: (row: any) => row.code ?? '' },
+    { header: 'Tanggal', accessor: (row: any) => formatDate(row.date), width: 28 },
+    { header: 'Pemohon', accessor: (row: any) => row.applicantName ?? '' },
+    { header: 'Unit', accessor: (row: any) => row.workUnitName ?? '' },
+    { header: 'Status', accessor: (row: any) => row.status ?? '', width: 24 },
+    { header: 'Jumlah Item', accessor: (row: any) => row.itemCount ?? 0, width: 24 },
+  ]
+
+  const exportConfig = {
+    title: 'Laporan Permintaan',
+    columns: exportColumns,
+    data: data as unknown as Record<string, unknown>[],
+    filename: 'laporan-permintaan',
+    summaryRow: {
+      'No Permintaan': 'TOTAL',
+      'Tanggal': '',
+      'Pemohon': '',
+      'Unit': '',
+      'Status': '',
+      'Jumlah Item': totalItems,
+    } as Record<string, string | number>,
+  }
+
+  const handleExportPDF = () => {
+    if (data.length === 0) { toast.error('Tidak ada data untuk diekspor'); return }
+    exportPDF(exportConfig)
+  }
+  const handleExportExcel = () => {
+    if (data.length === 0) { toast.error('Tidak ada data untuk diekspor'); return }
+    exportExcel(exportConfig)
+  }
+  const handleExportPrint = () => {
+    if (data.length === 0) { toast.error('Tidak ada data untuk diekspor'); return }
+    exportPrint(exportConfig)
   }
 
   // ── Render ────────────────────────────────────────────────────────
@@ -262,13 +300,13 @@ export function ReportsRequestsPage() {
                 />
               </div>
               <div className="flex gap-2">
-                <Button variant="outline" size="sm" onClick={handleExport}>
+                <Button variant="outline" size="sm" onClick={handleExportPDF}>
                   <FileDown className="w-4 h-4 mr-1.5" />PDF
                 </Button>
-                <Button variant="outline" size="sm" onClick={handleExport}>
+                <Button variant="outline" size="sm" onClick={handleExportExcel}>
                   <FileSpreadsheet className="w-4 h-4 mr-1.5" />Excel
                 </Button>
-                <Button variant="outline" size="sm" onClick={handleExport}>
+                <Button variant="outline" size="sm" onClick={handleExportPrint}>
                   <Printer className="w-4 h-4 mr-1.5" />Print
                 </Button>
               </div>

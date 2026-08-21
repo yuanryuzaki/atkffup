@@ -4,8 +4,10 @@ import { useEffect, useState, useCallback } from 'react'
 import { motion } from 'framer-motion'
 import { toast } from 'sonner'
 import {
-  BarChart3, Building2, TrendingUp,
+  BarChart3, Building2, TrendingUp, FileDown, FileSpreadsheet, Printer,
 } from 'lucide-react'
+import { exportPDF, exportExcel, exportPrint } from '@/lib/export-utils'
+import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import {
@@ -85,6 +87,46 @@ export function ReportsUsagePage() {
 
   useEffect(() => { fetchData() }, [fetchData])
 
+  // ── Export Handlers ───────────────────────────────────────────────
+
+  const getItemsConfig = () => ({
+    title: 'Laporan Penggunaan ATK - Barang Paling Banyak Digunakan',
+    columns: [
+      { header: 'No', accessor: (row: any) => row.no ?? 0, width: 12 },
+      { header: 'Nama Barang', accessor: (row: any) => row.name ?? '' },
+      { header: 'Total Qty Didistribusi', accessor: (row: any) => row.totalUsed ?? 0, width: 36 },
+    ],
+    data: itemsData.map((item, i) => ({ ...item, no: i + 1 })) as unknown as Record<string, unknown>[],
+    filename: 'laporan-penggunaan-barang',
+  })
+
+  const getUnitsConfig = () => ({
+    title: 'Laporan Penggunaan ATK - Unit Paling Aktif',
+    columns: [
+      { header: 'No', accessor: (row: any) => row.no ?? 0, width: 12 },
+      { header: 'Nama Unit', accessor: (row: any) => row.name ?? '' },
+      { header: 'Total Distribusi', accessor: (row: any) => row.totalDistributions ?? 0, width: 32 },
+    ],
+    data: unitsData.map((unit, i) => ({ ...unit, no: i + 1 })) as unknown as Record<string, unknown>[],
+    filename: 'laporan-penggunaan-unit',
+  })
+
+  const handleExportPDF = () => {
+    const currentData = activeTab === 'items' ? itemsData : unitsData
+    if (currentData.length === 0) { toast.error('Tidak ada data untuk diekspor'); return }
+    exportPDF(activeTab === 'items' ? getItemsConfig() : getUnitsConfig())
+  }
+  const handleExportExcel = () => {
+    const currentData = activeTab === 'items' ? itemsData : unitsData
+    if (currentData.length === 0) { toast.error('Tidak ada data untuk diekspor'); return }
+    exportExcel(activeTab === 'items' ? getItemsConfig() : getUnitsConfig())
+  }
+  const handleExportPrint = () => {
+    const currentData = activeTab === 'items' ? itemsData : unitsData
+    if (currentData.length === 0) { toast.error('Tidak ada data untuk diekspor'); return }
+    exportPrint(activeTab === 'items' ? getItemsConfig() : getUnitsConfig())
+  }
+
   // ── Render ────────────────────────────────────────────────────────
 
   if (loading) return <UsageReportSkeleton />
@@ -97,19 +139,32 @@ export function ReportsUsagePage() {
         <p className="text-slate-500 text-sm mt-1">Analisis penggunaan barang ATK berdasarkan item dan unit</p>
       </motion.div>
 
-      {/* Tabs */}
+      {/* Tabs & Export */}
       <motion.div {...fadeUp} transition={{ duration: 0.4, delay: 0.05 }}>
         <Tabs value={activeTab} onValueChange={setActiveTab}>
-          <TabsList>
-            <TabsTrigger value="items" className="gap-1.5">
-              <TrendingUp className="w-4 h-4" />
-              Barang Paling Banyak Digunakan
-            </TabsTrigger>
-            <TabsTrigger value="units" className="gap-1.5">
-              <Building2 className="w-4 h-4" />
-              Unit Paling Aktif
-            </TabsTrigger>
-          </TabsList>
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+            <TabsList>
+              <TabsTrigger value="items" className="gap-1.5">
+                <TrendingUp className="w-4 h-4" />
+                Barang Paling Banyak Digunakan
+              </TabsTrigger>
+              <TabsTrigger value="units" className="gap-1.5">
+                <Building2 className="w-4 h-4" />
+                Unit Paling Aktif
+              </TabsTrigger>
+            </TabsList>
+            <div className="flex gap-2">
+              <Button variant="outline" size="sm" onClick={handleExportPDF}>
+                <FileDown className="w-4 h-4 mr-1.5" />PDF
+              </Button>
+              <Button variant="outline" size="sm" onClick={handleExportExcel}>
+                <FileSpreadsheet className="w-4 h-4 mr-1.5" />Excel
+              </Button>
+              <Button variant="outline" size="sm" onClick={handleExportPrint}>
+                <Printer className="w-4 h-4 mr-1.5" />Print
+              </Button>
+            </div>
+          </div>
 
           {/* Tab 1: Top Items */}
           <TabsContent value="items">

@@ -7,6 +7,7 @@ import { format } from 'date-fns'
 import {
   Search, FileDown, FileSpreadsheet, Printer, PackagePlus, CalendarDays,
 } from 'lucide-react'
+import { exportPDF, exportExcel, exportPrint, formatRupiah as formatRupiahUtil } from '@/lib/export-utils'
 import { Card, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -42,6 +43,10 @@ interface SelectOption {
 function formatRupiah(val: number | undefined | null) {
   if (val == null) return '-'
   return 'Rp ' + val.toLocaleString('id-ID')
+}
+
+function formatDate(val: unknown): string {
+  try { return new Date(val as string).toLocaleDateString('id-ID') } catch { return String(val ?? '') }
 }
 
 const fadeUp = { initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 } }
@@ -128,8 +133,43 @@ export function ReportsStockInPage() {
     { totalItems: 0, totalValue: 0 },
   )
 
-  const handleExport = () => {
-    toast.info('Fitur export akan segera tersedia')
+  const exportColumns = [
+    { header: 'No Transaksi', accessor: (row: any) => row.code ?? '' },
+    { header: 'Tanggal', accessor: (row: any) => formatDate(row.date), width: 28 },
+    { header: 'Supplier', accessor: (row: any) => row.supplierName ?? '' },
+    { header: 'Invoice', accessor: (row: any) => row.invoiceNumber ?? '' },
+    { header: 'Jumlah Item', accessor: (row: any) => row.itemCount ?? 0, width: 24 },
+    { header: 'Total Nilai', accessor: (row: any) => formatRupiahUtil(row.totalValue), width: 32 },
+    { header: 'Petugas', accessor: (row: any) => row.userName ?? '' },
+  ]
+
+  const exportConfig = {
+    title: 'Laporan Barang Masuk',
+    columns: exportColumns,
+    data: data as unknown as Record<string, unknown>[],
+    filename: 'laporan-barang-masuk',
+    summaryRow: {
+      'No Transaksi': 'TOTAL',
+      'Tanggal': '',
+      'Supplier': '',
+      'Invoice': '',
+      'Jumlah Item': totals.totalItems,
+      'Total Nilai': formatRupiahUtil(totals.totalValue),
+      'Petugas': '',
+    } as Record<string, string | number>,
+  }
+
+  const handleExportPDF = () => {
+    if (data.length === 0) { toast.error('Tidak ada data untuk diekspor'); return }
+    exportPDF(exportConfig)
+  }
+  const handleExportExcel = () => {
+    if (data.length === 0) { toast.error('Tidak ada data untuk diekspor'); return }
+    exportExcel(exportConfig)
+  }
+  const handleExportPrint = () => {
+    if (data.length === 0) { toast.error('Tidak ada data untuk diekspor'); return }
+    exportPrint(exportConfig)
   }
 
   // ── Render ────────────────────────────────────────────────────────
@@ -188,13 +228,13 @@ export function ReportsStockInPage() {
                 />
               </div>
               <div className="flex gap-2">
-                <Button variant="outline" size="sm" onClick={handleExport}>
+                <Button variant="outline" size="sm" onClick={handleExportPDF}>
                   <FileDown className="w-4 h-4 mr-1.5" />PDF
                 </Button>
-                <Button variant="outline" size="sm" onClick={handleExport}>
+                <Button variant="outline" size="sm" onClick={handleExportExcel}>
                   <FileSpreadsheet className="w-4 h-4 mr-1.5" />Excel
                 </Button>
-                <Button variant="outline" size="sm" onClick={handleExport}>
+                <Button variant="outline" size="sm" onClick={handleExportPrint}>
                   <Printer className="w-4 h-4 mr-1.5" />Print
                 </Button>
               </div>

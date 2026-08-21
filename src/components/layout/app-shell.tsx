@@ -26,6 +26,7 @@ import { ReportsRequestsPage } from '@/components/pages/reports-requests-page'
 import { ReportsUsagePage } from '@/components/pages/reports-usage-page'
 import { ReportsOpnamePage } from '@/components/pages/reports-opname-page'
 import { UsersPage } from '@/components/pages/users-page'
+import { RolesPage } from '@/components/pages/roles-page'
 import { AuditLogPage } from '@/components/pages/audit-log-page'
 import { NotificationsPage } from '@/components/pages/notifications-page'
 
@@ -54,7 +55,7 @@ const PAGE_MAP: Record<PageKey, React.ComponentType> = {
   'reports-usage': ReportsUsagePage,
   'reports-opname': ReportsOpnamePage,
   users: UsersPage,
-  roles: UsersPage,
+  roles: RolesPage,
   'audit-log': AuditLogPage,
   notifications: NotificationsPage,
   settings: SettingsPlaceholder,

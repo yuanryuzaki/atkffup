@@ -9,7 +9,7 @@ import {
   LayoutDashboard, Package, Tag, Ruler, Truck, Building2, Warehouse,
   ArrowDownToLine, FileText, ClipboardCheck, FilePlus2, FileSearch,
   CheckCircle, Send, History, BarChart3, ArrowUpFromLine, TrendingUp,
-  Users, ScrollText, Bell, ChevronDown, X, ChevronRight
+  Users, Shield, ScrollText, Bell, ChevronDown, X, ChevronRight
 } from 'lucide-react'
 import { useState } from 'react'
 
@@ -71,6 +71,7 @@ const menuItems: MenuItem[] = [
     key: 'users', label: 'Sistem', icon: <Users className="w-4 h-4" />,
     children: [
       { key: 'users', label: 'User', icon: <Users className="w-3.5 h-3.5" /> },
+      { key: 'roles', label: 'Role', icon: <Shield className="w-3.5 h-3.5" /> },
       { key: 'audit-log', label: 'Audit Log', icon: <ScrollText className="w-3.5 h-3.5" /> },
       { key: 'notifications', label: 'Notifikasi', icon: <Bell className="w-3.5 h-3.5" /> },
     ],
