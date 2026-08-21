@@ -133,3 +133,21 @@ Stage Summary:
 - New "Setting Aplikasi" page available under Sistem menu with Nama Aplikasi, Logo Instansi, Versi, Developer settings
 - API supports GET/PUT for persistent settings in SQLite via AppSetting model
 - Preview header shows how the app name and logo would appear in the sidebar
+
+---
+Task ID: 11
+Agent: Main
+Task: Fix Simpan Pengaturan (Save Settings) function
+
+Work Log:
+- Diagnosed error from dev.log: `GET /api/settings error: TypeError: Cannot read properties of undefined (reading 'findFirst')` at `db.appSetting.findFirst()`
+- Root cause: Prisma client was cached (globalThis singleton) before `AppSetting` model was added to schema, so `db.appSetting` was `undefined`
+- Fix: Ran `bun run db:push` which regenerated the Prisma client (now includes `appSetting` property)
+- Restarted dev server to clear the stale global Prisma client singleton
+- Verified both APIs via curl: GET /api/settings returns 200 with default data, PUT /api/settings returns 200 with updated data
+
+Stage Summary:
+- Save Settings function now works correctly
+- Root cause was stale Prisma client (not a code bug)
+- Both GET and PUT /api/settings endpoints confirmed working via API testing
+- No code changes needed in settings-page.tsx or route.ts — the frontend and API logic was correct all along
