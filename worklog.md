@@ -94,3 +94,22 @@ Stage Summary:
 - Export buttons on all 6 report pages connected to real export utility
 - Jumlah field wider in request form
 
+---
+Task ID: 9
+Agent: Main
+Task: Fix dialog sizes (Stock In + Buat Permintaan ATK) and add User role
+
+Work Log:
+- Updated stock-in-page.tsx: Dialog changed from `max-w-4xl` to `w-auto min-w-[95vw] sm:min-w-[90vw] lg:min-w-[800px] max-w-[95vw] max-h-[90vh] overflow-y-auto` for responsive auto-width; detail rows area increased from `max-h-64` (256px) to `max-h-[50vh]`; Jumlah column widened from `w-28` to `w-40`, Harga Satuan and Subtotal widened to `w-44`
+- Updated my-requests-page.tsx: Create dialog changed to same auto-width responsive classes; detail rows area increased from `max-h-64` to `max-h-[50vh]`; Jumlah column changed from inline `style={{ minWidth: 120 }}` to Tailwind `w-40` (160px); Catatan column widened to `min-w-48`
+- Updated prisma/seed.ts: Added `user` role (displayName: 'User', description: 'Basic user - can create and view own requests') with permissions: items.view, requests.create, requests.view, reports.view; added sample user `user@simpatik.id` / `user123`
+- Created and ran minimal add-user-role.ts script to insert User role + permissions + sample user into existing DB
+- Agent browser verified all 3 fixes: User role appears in dropdown, Stock In dialog is wide with 50vh detail area, Buat Permintaan dialog is wide with 50vh detail area and 160px Jumlah column
+- Bonus fix by agent: Added missing `type=roles` handler in `/api/select-options/route.ts`
+
+Stage Summary:
+- Both popups now auto-size responsively (95vw on mobile, 90vw on tablet, 800px+ on desktop)
+- Detail table areas doubled from 256px to ~50% viewport height
+- Jumlah field is 160px wide (was 112px in Stock In, 120px inline in Request)
+- New "User" role available in User Management with basic permissions
+- Sample user account: user@simpatik.id / user123

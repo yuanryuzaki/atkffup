@@ -369,7 +369,7 @@ export function MyRequestsPage() {
 
       {/* Create Dialog */}
       <Dialog open={formOpen} onOpenChange={setFormOpen}>
-        <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
+        <DialogContent className="w-auto min-w-[95vw] sm:min-w-[90vw] lg:min-w-[800px] max-w-[95vw] max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>Buat Permintaan ATK</DialogTitle>
           </DialogHeader>
@@ -413,14 +413,14 @@ export function MyRequestsPage() {
               </Button>
             </div>
 
-            <div className="max-h-64 overflow-y-auto [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-300">
+            <div className="max-h-[50vh] overflow-y-auto [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-300">
               <Table>
                 <TableHeader>
                   <TableRow className="bg-slate-50">
                     <TableHead className="w-8">#</TableHead>
                     <TableHead>Barang</TableHead>
-                    <TableHead style={{ minWidth: 120 }}>Jumlah</TableHead>
-                    <TableHead className="min-w-40">Catatan</TableHead>
+                    <TableHead className="w-40">Jumlah</TableHead>
+                    <TableHead className="min-w-48">Catatan</TableHead>
                     <TableHead className="w-16"> </TableHead>
                   </TableRow>
                 </TableHeader>
@@ -443,7 +443,7 @@ export function MyRequestsPage() {
                           </SelectContent>
                         </Select>
                       </TableCell>
-                      <TableCell style={{ minWidth: 120 }}>
+                      <TableCell>
                         <Input
                           type="number"
                           min={1}

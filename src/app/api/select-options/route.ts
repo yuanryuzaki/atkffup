@@ -43,6 +43,12 @@ export async function GET(request: NextRequest) {
         orderBy: { name: 'asc' },
       })
       options = wus.map((w) => ({ id: w.id, label: `${w.code} - ${w.name}` }))
+    } else if (type === 'roles') {
+      const roles = await db.role.findMany({
+        select: { id: true, displayName: true },
+        orderBy: { displayName: 'asc' },
+      })
+      options = roles.map((r) => ({ id: r.id, label: r.displayName }))
     } else if (type === 'users') {
       const users = await db.user.findMany({
         where: { isActive: true },

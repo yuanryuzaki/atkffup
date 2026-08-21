@@ -334,7 +334,7 @@ export function StockInPage() {
 
       {/* Add Dialog */}
       <Dialog open={formOpen} onOpenChange={setFormOpen}>
-        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+        <DialogContent className="w-auto min-w-[95vw] sm:min-w-[90vw] lg:min-w-[800px] max-w-[95vw] max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>Tambah Barang Masuk</DialogTitle>
           </DialogHeader>
@@ -406,15 +406,15 @@ export function StockInPage() {
             </div>
 
             {/* Detail Rows */}
-            <div className="max-h-64 overflow-y-auto [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-300">
+            <div className="max-h-[50vh] overflow-y-auto [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-300">
               <Table>
                 <TableHeader>
                   <TableRow className="bg-slate-50">
                     <TableHead className="w-8">#</TableHead>
                     <TableHead>Barang</TableHead>
-                    <TableHead className="w-28">Jumlah</TableHead>
-                    <TableHead className="w-36">Harga Satuan</TableHead>
-                    <TableHead className="w-36">Subtotal</TableHead>
+                    <TableHead className="w-40">Jumlah</TableHead>
+                    <TableHead className="w-44">Harga Satuan</TableHead>
+                    <TableHead className="w-44">Subtotal</TableHead>
                     <TableHead className="w-16"> </TableHead>
                   </TableRow>
                 </TableHeader>

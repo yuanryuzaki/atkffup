@@ -18,6 +18,11 @@ async function main() {
     update: {},
     create: { name: 'approver', displayName: 'Approver', description: 'Can approve requests' }
   })
+  const userRole = await db.role.upsert({
+    where: { name: 'user' },
+    update: {},
+    create: { name: 'user', displayName: 'User', description: 'Basic user - can create and view own requests' }
+  })
 
   // Create permissions
   const permNames = [
@@ -78,6 +83,18 @@ async function main() {
       where: { roleId_permissionId: { roleId: staffRole.id, permissionId: perm.id } },
       update: {},
       create: { roleId: staffRole.id, permissionId: perm.id }
+    })
+  }
+
+  // Give user (basic) specific permissions
+  const userPerms = await db.permission.findMany({
+    where: { name: { in: ['items.view', 'requests.create', 'requests.view', 'reports.view'] } }
+  })
+  for (const perm of userPerms) {
+    await db.rolePermission.upsert({
+      where: { roleId_permissionId: { roleId: userRole.id, permissionId: perm.id } },
+      update: {},
+      create: { roleId: userRole.id, permissionId: perm.id }
     })
   }
 
@@ -143,6 +160,22 @@ async function main() {
       phone: '081234567892',
       roleId: approverRole.id,
       workUnitId: wu3.id,
+    }
+  })
+
+  // Create user (basic) user
+  const userPass = crypto.createHash('sha256').update('user123').digest('hex')
+  await db.user.upsert({
+    where: { email: 'user@simpatik.id' },
+    update: {},
+    create: {
+      email: 'user@simpatik.id',
+      password: userPass,
+      name: 'Dina User',
+      nip: '000000004',
+      phone: '081234567893',
+      roleId: userRole.id,
+      workUnitId: wu1.id,
     }
   })
 
