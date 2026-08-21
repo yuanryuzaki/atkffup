@@ -171,3 +171,22 @@ Stage Summary:
 - Sidebar: Shows logo + app name in header, `{appName} v{version}` in footer — all synced from Settings
 - Settings stored in Zustand global store, fetched once via `fetchAppSettings()` helper
 - Changing settings in Setting Aplikasi page will reflect on next login/logout
+---
+Task ID: 1
+Agent: Main Agent
+Task: Sinkronkan Nama App dan Footer + Cek kredensial admin
+
+Work Log:
+- Queried database for admin credentials: admin@simpatik.id (role: admin), admin@atk.ac.id (role: SUPER_ADMIN)
+- Read login-page.tsx — already uses appSettings from Zustand store ✓
+- Read sidebar.tsx — already uses appSettings from Zustand store ✓
+- Found footer in app-layout.tsx with hardcoded 'SIMPATIK - Sistem Informasi Manajemen Alat Tulis Kantor' and 'v1.0.0'
+- Updated app-layout.tsx footer to use dynamic appSettings (appName, version, developer)
+- Removed unused imports (Button, Menu, sidebarOpen, setSidebarOpen)
+- Started dev server and verified in browser
+
+Stage Summary:
+- Footer now shows dynamic content from AppSettings: '© 2026 SIMATK FFUP — Tim IT FFUP' and 'v2.0.0'
+- Login Page, Sidebar, and Footer all synchronized from /api/settings
+- Akun Demo section was already removed in a previous session
+- Lint passes with no errors
