@@ -18,25 +18,24 @@ export async function GET(request: NextRequest) {
       orderBy: { createdAt: 'asc' },
     })
 
-    // Build running balance by replaying from 0
-    let runningBalance = 0
-    const transactionsWithBalance = transactions.map((tx) => {
-      if (tx.type === 'IN') {
-        runningBalance = tx.newStock
-      } else if (tx.type === 'OUT') {
-        runningBalance = tx.newStock
-      } else if (tx.type === 'ADJUSTMENT') {
-        runningBalance = tx.newStock
-      }
-      return {
-        ...tx,
-        balance: runningBalance,
-      }
-    })
+    // Transform into the format expected by the frontend
+    const typeLabels: Record<string, string> = {
+      IN: 'Barang Masuk',
+      OUT: 'Barang Keluar',
+      ADJUSTMENT: 'Penyesuaian Stok',
+    }
+
+    const entries = transactions.map((tx) => ({
+      date: tx.createdAt.toISOString(),
+      transactionType: typeLabels[tx.type] || tx.type,
+      quantityIn: tx.type === 'IN' || tx.type === 'ADJUSTMENT' && tx.newStock > tx.previousStock ? tx.quantity : 0,
+      quantityOut: tx.type === 'OUT' || (tx.type === 'ADJUSTMENT' && tx.newStock < tx.previousStock) ? tx.quantity : 0,
+      balance: tx.newStock,
+    }))
 
     return NextResponse.json({
       item,
-      transactions: transactionsWithBalance,
+      transactions: entries,
       currentBalance: item.currentStock,
     })
   } catch {
