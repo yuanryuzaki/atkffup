@@ -122,7 +122,22 @@ export function UsersPage() {
       const res = await fetch(`/api/users?${params.toString()}`)
       if (!res.ok) throw new Error('Gagal memuat data')
       const json = await res.json()
-      setData(json.data ?? json)
+      const raw = json.data ?? json
+      const mapped: UserItem[] = (Array.isArray(raw) ? raw : []).map((u: any) => ({
+        id: u.id,
+        name: u.name,
+        email: u.email,
+        nip: u.nip ?? null,
+        phone: u.phone ?? null,
+        roleId: u.role?.id ?? u.roleId ?? '',
+        roleName: u.role?.displayName ?? u.role?.name ?? u.roleName ?? '-',
+        workUnitId: u.workUnit?.id ?? u.workUnitId ?? '',
+        workUnitName: u.workUnit?.name ?? u.workUnitName ?? '-',
+        isActive: u.isActive ?? true,
+        lastLogin: u.lastLoginAt ?? u.lastLogin ?? null,
+        createdAt: u.createdAt,
+      }))
+      setData(mapped)
     } catch {
       toast.error('Gagal memuat data pengguna')
     } finally {
