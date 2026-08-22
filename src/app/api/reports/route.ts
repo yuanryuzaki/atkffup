@@ -28,11 +28,11 @@ export async function GET(request: NextRequest) {
       })
 
       const itemsWithStatus = items.map((item) => {
-        let stockStatus = 'AMAN'
+        let status = 'AMAN'
         if (item.currentStock === 0) {
-          stockStatus = item.minStock > 0 ? 'KRITIS' : 'HABIS'
+          status = item.minStock > 0 ? 'KRITIS' : 'HABIS'
         } else if (item.currentStock <= item.minStock) {
-          stockStatus = 'MINIMUM'
+          status = 'MINIMUM'
         }
         return {
           id: item.id,
@@ -45,11 +45,16 @@ export async function GET(request: NextRequest) {
           maxStock: item.maxStock,
           unitPrice: item.unitPrice,
           totalValue: item.currentStock * item.unitPrice,
-          stockStatus,
+          status,
         }
       })
 
-      return NextResponse.json(itemsWithStatus)
+      // Apply status filter (done in-memory since status is computed)
+      const filtered = status
+        ? itemsWithStatus.filter((item) => item.status === status)
+        : itemsWithStatus
+
+      return NextResponse.json(filtered)
     }
 
     if (type === 'stock-in') {
