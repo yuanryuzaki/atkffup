@@ -234,3 +234,32 @@ Stage Summary:
 - Added refreshAppSettings() to store for post-save Zustand sync
 - Settings save now updates global Zustand store (sidebar, footer, login, favicon, title all stay in sync)
 
+---
+Task ID: 2
+Agent: Main
+Task: Perbaiki fungsi reset database
+
+Work Log:
+- Read src/app/api/database/reset/route.ts — found 3 bugs
+- Read prisma/schema.prisma — analyzed FK relationships
+- Read src/components/pages/database-management-page.tsx — verified frontend calls
+
+Bug 1: WorkUnit deletion failed silently — Users have workUnitId FK to WorkUnit with no onDelete:SetNull. The try/catch swallowed the FK constraint error, so WorkUnits were never deleted.
+Fix: Added tx.user.updateMany({ data: { workUnitId: null } }) before the delete loop.
+
+Bug 2: AppSetting was NOT reset — UI claimed "Pengaturan Aplikasi" was in scope, but the code never deleted AppSetting.
+Fix: Added AppSetting to the delete list, and re-create default AppSetting after transaction.
+
+Bug 3: Table names in response were broken — Arrow function .name returned "op" instead of actual table name.
+Fix: Changed to an array of { table: string; fn: () => ... } objects with explicit table names.
+
+- Ran lint: clean
+- Tested via agent-browser: reset succeeded (POST 200, 276ms), dashboard shows all zeros
+- Dev log confirms: UPDATE User workUnitId=NULL, DELETE from all 18 tables including AppSetting and WorkUnit, COMMIT, re-create AppSetting
+- No browser errors
+
+Stage Summary:
+- All 3 bugs fixed in src/app/api/database/reset/route.ts
+- Reset now properly clears: WorkUnit (by nulling user FKs first), AppSetting (with auto-recreate), all other non-user data
+- Response now includes correct table names and counts
+
