@@ -44,6 +44,7 @@ const PAGE_TITLES: Record<PageKey, string> = {
   roles: 'Role & Permission',
   'audit-log': 'Audit Log',
   notifications: 'Notifikasi',
+  'database-management': 'Backup & Restore Database',
   settings: 'Pengaturan',
 }
 

@@ -8,7 +8,7 @@ type PageKey =
   | 'requests' | 'my-requests' | 'approvals'
   | 'distributions' | 'distribution-history'
   | 'reports-stock' | 'reports-stock-in' | 'reports-stock-out' | 'reports-requests' | 'reports-usage' | 'reports-opname'
-  | 'users' | 'roles' | 'audit-log' | 'notifications'
+  | 'users' | 'roles' | 'audit-log' | 'notifications' | 'database-management'
   | 'settings'
 
 interface User {

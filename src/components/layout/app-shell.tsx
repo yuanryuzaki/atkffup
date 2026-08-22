@@ -30,6 +30,7 @@ import { RolesPage } from '@/components/pages/roles-page'
 import { AuditLogPage } from '@/components/pages/audit-log-page'
 import { NotificationsPage } from '@/components/pages/notifications-page'
 import { SettingsPage } from '@/components/pages/settings-page'
+import { DatabaseManagementPage } from '@/components/pages/database-management-page'
 
 const PAGE_MAP: Record<PageKey, React.ComponentType> = {
   dashboard: DashboardPage,
@@ -59,6 +60,7 @@ const PAGE_MAP: Record<PageKey, React.ComponentType> = {
   roles: RolesPage,
   'audit-log': AuditLogPage,
   notifications: NotificationsPage,
+  'database-management': DatabaseManagementPage,
   settings: SettingsPage,
 }
 

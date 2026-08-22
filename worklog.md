@@ -190,3 +190,27 @@ Stage Summary:
 - Login Page, Sidebar, and Footer all synchronized from /api/settings
 - Akun Demo section was already removed in a previous session
 - Lint passes with no errors
+---
+Task ID: 2
+Agent: Main Agent
+Task: Tambahkan fitur Backup, Restore, dan Reset Database kecuali Data Pengguna di Menu Sistem
+
+Work Log:
+- Added 'database-management' PageKey to store.ts
+- Added 'Backup & Restore' menu item under 'Sistem' in sidebar.tsx with Database icon
+- Added page title 'Backup & Restore Database' in header.tsx
+- Created 3 API routes:
+  - POST /api/database/backup - Exports all data except User/Role/Permission as JSON, triggers file download
+  - POST /api/database/restore - Imports backup JSON, replaces existing non-user data in transaction, handles userId remapping
+  - POST /api/database/reset - Deletes all data except User/Role/Permission in transaction
+- Created database-management-page.tsx with 3-card layout (Backup/Restore/Reset), info banner, confirmation dialogs, and detailed data breakdown
+- Registered page in app-shell.tsx PAGE_MAP
+- Verified: backup successfully exported 259 records from 19 tables
+
+Stage Summary:
+- New page 'Backup & Restore' accessible from Sistem menu
+- Backup: exports JSON file with 19 data tables, shows summary with record counts per table
+- Restore: confirms via AlertDialog, replaces non-user data, remaps userId references
+- Reset: confirms via AlertDialog with danger warning, deletes all non-user data
+- User data (User, Role, Permission, RolePermission) is always protected
+- Lint clean, no browser errors
