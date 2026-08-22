@@ -90,24 +90,32 @@ export function fetchAppSettings() {
     .then((data) => {
       if (data) {
         useAppStore.getState().setAppSettings(data)
-        // Dynamically update browser title & favicon
-        if (typeof document !== 'undefined') {
-          const title = data.appName || 'SIMPATIK'
-          const subtitle = data.institutionName ? ` - ${data.institutionName}` : ''
-          document.title = `${title}${subtitle}`
-
-          // Update favicon if logoUrl is set
-          if (data.logoUrl) {
-            let link = document.querySelector("link[rel~='icon']") as HTMLLinkElement | null
-            if (!link) {
-              link = document.createElement('link')
-              link.rel = 'icon'
-              document.head.appendChild(link)
-            }
-            link.href = data.logoUrl
-          }
-        }
+        applySettingsSideEffects(data)
       }
     })
     .catch(() => { _settingsFetched = false })
+}
+
+// ── Helper: force re-fetch (used after saving settings) ──────────
+export function refreshAppSettings() {
+  _settingsFetched = false
+  fetchAppSettings()
+}
+
+// ── Helper: apply side effects (title, favicon) ───────────────────
+function applySettingsSideEffects(data: AppSettings) {
+  if (typeof document === 'undefined') return
+  const title = data.appName || 'SIMPATIK'
+  const subtitle = data.institutionName ? ` - ${data.institutionName}` : ''
+  document.title = `${title}${subtitle}`
+
+  if (data.logoUrl) {
+    let link = document.querySelector("link[rel~='icon']") as HTMLLinkElement | null
+    if (!link) {
+      link = document.createElement('link')
+      link.rel = 'icon'
+      document.head.appendChild(link)
+    }
+    link.href = data.logoUrl
+  }
 }

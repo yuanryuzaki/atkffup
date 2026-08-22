@@ -214,3 +214,23 @@ Stage Summary:
 - Reset: confirms via AlertDialog with danger warning, deletes all non-user data
 - User data (User, Role, Permission, RolePermission) is always protected
 - Lint clean, no browser errors
+---
+Task ID: 1
+Agent: Main
+Task: Ganti Logo Memuat halaman dengan sinkron dengan Setting Aplikasi
+
+Work Log:
+- Read src/app/page.tsx (hardcoded loading screen with emerald icon + "Memuat SIMPATIK...")
+- Read src/lib/store.ts (fetchAppSettings singleton, no refresh mechanism)
+- Read src/components/pages/settings-page.tsx (save does not update Zustand store)
+- Rewrote src/app/page.tsx: replaced next/dynamic with React.lazy + Suspense, new LoadingScreen component fetches /api/settings and shows dynamic logo + appName with gradient background matching login page
+- Refactored src/lib/store.ts: extracted applySettingsSideEffects(), added refreshAppSettings() export for forced re-fetch
+- Updated src/components/pages/settings-page.tsx: imported and called refreshAppSettings() after save so sidebar/footer/login stay in sync
+- Ran lint: clean
+- Verified with agent-browser: login screen shows logo from settings, page title shows "SIMATK FFUP - Fakultas Farmasi Universitas Pancasila", no browser errors
+
+Stage Summary:
+- Loading screen now fetches app settings and shows logo + appName dynamically (falls back to Package icon if no logo)
+- Added refreshAppSettings() to store for post-save Zustand sync
+- Settings save now updates global Zustand store (sidebar, footer, login, favicon, title all stay in sync)
+

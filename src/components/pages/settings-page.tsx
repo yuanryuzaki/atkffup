@@ -3,6 +3,7 @@
 import { useEffect, useState, useCallback } from 'react'
 import { motion } from 'framer-motion'
 import { toast } from 'sonner'
+import { refreshAppSettings } from '@/lib/store'
 import { Settings, Save, ImageIcon, Building2, Code, Info } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
@@ -100,6 +101,7 @@ export function SettingsPage() {
       })
       if (!res.ok) throw new Error('Gagal menyimpan')
       toast.success('Pengaturan berhasil disimpan')
+      refreshAppSettings()
       fetchSettings()
     } catch {
       toast.error('Gagal menyimpan pengaturan')

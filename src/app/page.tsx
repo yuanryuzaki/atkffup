@@ -1,26 +1,58 @@
 'use client'
 
-import dynamic from 'next/dynamic'
+import { lazy, Suspense, useEffect, useState } from 'react'
+import { Package } from 'lucide-react'
 
-const AppShell = dynamic(
-  () => import('@/components/layout/app-shell').then(m => ({ default: m.AppShell })),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="min-h-screen flex items-center justify-center bg-muted/30">
-        <div className="text-center space-y-3">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-emerald-600 animate-pulse">
-            <svg className="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-            </svg>
+const AppShell = lazy(() => import('@/components/layout/app-shell').then(m => ({ default: m.AppShell })))
+
+function LoadingScreen() {
+  const [logoUrl, setLogoUrl] = useState<string | null>(null)
+  const [appName, setAppName] = useState<string | null>(null)
+  const [imgError, setImgError] = useState(false)
+
+  useEffect(() => {
+    fetch('/api/settings')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data) {
+          if (data.logoUrl) setLogoUrl(data.logoUrl)
+          if (data.appName) setAppName(data.appName)
+        }
+      })
+      .catch(() => {})
+  }, [])
+
+  const displayName = appName || 'SIMPATIK'
+  const showLogo = logoUrl && !imgError
+
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-900">
+      <div className="text-center space-y-4">
+        {showLogo ? (
+          <img
+            src={logoUrl}
+            alt={displayName}
+            className="w-16 h-16 rounded-2xl object-contain bg-white mx-auto animate-pulse"
+            onError={() => setImgError(true)}
+          />
+        ) : (
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-emerald-600 animate-pulse mx-auto">
+            <Package className="w-8 h-8 text-white" />
           </div>
-          <p className="text-sm text-muted-foreground">Memuat SIMPATIK...</p>
+        )}
+        <div className="space-y-2">
+          <p className="text-lg font-semibold text-white">{displayName}</p>
+          <p className="text-sm text-slate-400">Memuat halaman...</p>
         </div>
       </div>
-    ),
-  }
-)
+    </div>
+  )
+}
 
 export default function Home() {
-  return <AppShell />
+  return (
+    <Suspense fallback={<LoadingScreen />}>
+      <AppShell />
+    </Suspense>
+  )
 }
