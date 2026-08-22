@@ -364,7 +364,7 @@ export function StockOpnamePage() {
 
       {/* Add Dialog */}
       <Dialog open={formOpen} onOpenChange={setFormOpen}>
-        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+        <DialogContent className="w-auto min-w-[95vw] sm:min-w-[90vw] lg:min-w-[900px] max-w-[95vw] max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>Buat Stock Opname</DialogTitle>
           </DialogHeader>
@@ -405,15 +405,15 @@ export function StockOpnamePage() {
                 ))}
               </div>
             ) : (
-              <div className="max-h-96 overflow-y-auto [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-300">
+              <div className="max-h-[60vh] overflow-y-auto [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-300">
                 <Table>
                   <TableHeader>
                     <TableRow className="bg-slate-50">
-                      <TableHead className="w-24">Kode</TableHead>
+                      <TableHead className="w-28">Kode</TableHead>
                       <TableHead>Nama Barang</TableHead>
-                      <TableHead className="w-28 text-right">Stok Sistem</TableHead>
-                      <TableHead className="w-32">Stok Fisik</TableHead>
-                      <TableHead className="w-28 text-right">Selisih</TableHead>
+                      <TableHead className="w-32 text-right">Stok Sistem</TableHead>
+                      <TableHead className="w-36">Stok Fisik</TableHead>
+                      <TableHead className="w-32 text-right">Selisih</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
