@@ -1,6 +1,7 @@
 import jsPDF from 'jspdf'
 import autoTable from 'jspdf-autotable'
 import * as XLSX from 'xlsx'
+import { useAppStore } from '@/lib/store'
 
 // ── Types ────────────────────────────────────────────────────────────────
 
@@ -32,31 +33,88 @@ function getDateString(): string {
   })
 }
 
+/** Read current app settings from Zustand store */
+function getAppInfo() {
+  const s = useAppStore.getState().appSettings
+  return {
+    appName: s?.appName || 'SIMPATIK',
+    institutionName: s?.institutionName || '',
+  }
+}
+
 // ── PDF Export ───────────────────────────────────────────────────────────
 
 export function exportPDF(config: ExportConfig) {
+  const { appName, institutionName } = getAppInfo()
   const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' })
 
-  // Title
-  doc.setFontSize(16)
-  doc.setFont('helvetica', 'bold')
-  doc.text('SIMPATIK', 14, 15)
+  // ── Header ──
+  const headerY = 15
+  let startY: number
 
-  // Subtitle / report title
-  doc.setFontSize(11)
-  doc.setFont('helvetica', 'normal')
-  doc.text(config.title, 14, 22)
-
-  if (config.subtitle) {
+  if (institutionName) {
+    // Two-line header: institution name + app name
     doc.setFontSize(9)
-    doc.text(config.subtitle, 14, 28)
+    doc.setFont('helvetica', 'normal')
+    doc.text(institutionName, 14, headerY)
+
+    doc.setFontSize(15)
+    doc.setFont('helvetica', 'bold')
+    doc.text(appName, 14, headerY + 7)
+
+    // Green underline
+    doc.setDrawColor(5, 150, 105)
+    doc.setLineWidth(0.8)
+    doc.line(14, headerY + 10, doc.internal.pageSize.getWidth() - 14, headerY + 10)
+
+    // Report title
+    doc.setFontSize(12)
+    doc.setFont('helvetica', 'bold')
+    doc.text(config.title, 14, headerY + 17)
+
+    let currentY = headerY + 17
+    if (config.subtitle) {
+      doc.setFontSize(9)
+      doc.setFont('helvetica', 'normal')
+      doc.text(config.subtitle, 14, currentY + 5)
+      currentY += 5
+    }
+
+    doc.setFontSize(8)
+    doc.setFont('helvetica', 'italic')
+    doc.text(`Dicetak: ${getDateString()}`, 14, currentY + 5)
+
+    startY = currentY + 11
+  } else {
+    // Single-line header: app name only
+    doc.setFontSize(15)
+    doc.setFont('helvetica', 'bold')
+    doc.text(appName, 14, headerY)
+
+    // Green underline
+    doc.setDrawColor(5, 150, 105)
+    doc.setLineWidth(0.8)
+    doc.line(14, headerY + 3, doc.internal.pageSize.getWidth() - 14, headerY + 3)
+
+    // Report title
+    doc.setFontSize(12)
+    doc.setFont('helvetica', 'bold')
+    doc.text(config.title, 14, headerY + 10)
+
+    let currentY = headerY + 10
+    if (config.subtitle) {
+      doc.setFontSize(9)
+      doc.setFont('helvetica', 'normal')
+      doc.text(config.subtitle, 14, currentY + 5)
+      currentY += 5
+    }
+
+    doc.setFontSize(8)
+    doc.setFont('helvetica', 'italic')
+    doc.text(`Dicetak: ${getDateString()}`, 14, currentY + 5)
+
+    startY = currentY + 11
   }
-
-  // Date
-  doc.setFontSize(8)
-  doc.text(`Dicetak: ${getDateString()}`, 14, config.subtitle ? 34 : 28)
-
-  const startY = config.subtitle ? 40 : 34
 
   const head = [config.columns.map((c) => c.header)]
   const body = config.data.map((row) =>
@@ -84,7 +142,7 @@ export function exportPDF(config: ExportConfig) {
       cellPadding: 2,
     },
     headStyles: {
-      fillColor: [5, 150, 105], // emerald
+      fillColor: [5, 150, 105],
       textColor: 255,
       fontStyle: 'bold',
       fontSize: 8,
@@ -100,7 +158,6 @@ export function exportPDF(config: ExportConfig) {
       {} as Record<number, { cellWidth: number }>,
     ),
     didParseCell(data) {
-      // Bold the last row if it's a summary
       if (config.summaryRow && data.row.index === body.length - 1) {
         data.cell.styles.fontStyle = 'bold'
         data.cell.styles.fillColor = [241, 245, 249]
@@ -115,7 +172,28 @@ export function exportPDF(config: ExportConfig) {
 // ── Excel Export ─────────────────────────────────────────────────────────
 
 export function exportExcel(config: ExportConfig) {
-  const headers = config.columns.map((c) => c.header)
+  const { appName, institutionName } = getAppInfo()
+
+  // Build header rows for Excel
+  const headerRows: (string | number)[][] = []
+
+  // Row 1: App name
+  headerRows.push([appName])
+
+  // Row 2: Institution name (if exists)
+  if (institutionName) {
+    headerRows.push([institutionName])
+  }
+
+  // Row 3: Report title
+  headerRows.push([config.title])
+  if (config.subtitle) {
+    headerRows.push([config.subtitle])
+  }
+  headerRows.push([`Dicetak: ${getDateString()}`])
+  headerRows.push([]) // empty row separator
+
+  const columnHeaders = config.columns.map((c) => c.header)
   const rows = config.data.map((row) =>
     config.columns.map((col) => {
       const val = col.accessor(row)
@@ -130,7 +208,14 @@ export function exportExcel(config: ExportConfig) {
     )
   }
 
-  const ws = XLSX.utils.aoa_to_sheet([headers, ...rows])
+  const ws = XLSX.utils.aoa_to_sheet([headerRows[0], ...headerRows.slice(1), columnHeaders, ...rows])
+
+  // Merge header cells across all columns
+  const totalCols = config.columns.length
+  ws['!merges'] = []
+  headerRows.forEach((_, idx) => {
+    ws['!merges'].push({ s: { r: idx, c: 0 }, e: { r: idx, c: totalCols - 1 } })
+  })
 
   // Set column widths
   ws['!cols'] = config.columns.map((col) => ({
@@ -145,6 +230,7 @@ export function exportExcel(config: ExportConfig) {
 // ── Print Export ─────────────────────────────────────────────────────────
 
 export function exportPrint(config: ExportConfig) {
+  const { appName, institutionName } = getAppInfo()
   const head = config.columns.map((c) => c.header)
   const rows = config.data.map((row) =>
     config.columns.map((col) => {
@@ -157,11 +243,12 @@ export function exportPrint(config: ExportConfig) {
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <title>${config.title}</title>
+  <title>${config.title} - ${appName}</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; color: #1e293b; }
     .header { margin-bottom: 20px; border-bottom: 2px solid #059669; padding-bottom: 12px; }
+    .header .institution { font-size: 11px; color: #64748b; margin-bottom: 2px; }
     .header h1 { font-size: 18px; color: #059669; margin-bottom: 4px; }
     .header h2 { font-size: 14px; font-weight: 600; color: #334155; margin-bottom: 2px; }
     .header p { font-size: 11px; color: #64748b; }
@@ -181,7 +268,8 @@ export function exportPrint(config: ExportConfig) {
 </head>
 <body>
   <div class="header">
-    <h1>SIMPATIK - Sistem Informasi Manajemen Persediaan ATK</h1>
+    ${institutionName ? `<p class="institution">${institutionName}</p>` : ''}
+    <h1>${appName}</h1>
     <h2>${config.title}</h2>
     ${config.subtitle ? `<p>${config.subtitle}</p>` : ''}
     <p>Dicetak: ${getDateString()}</p>
@@ -192,7 +280,6 @@ export function exportPrint(config: ExportConfig) {
         .map(
           (h, i) =>
             `<th class="${
-              // Right-align numeric-looking columns (typically last few)
               i >= head.length - 3 ? 'text-right' : ''
             }">${h}</th>`,
         )
@@ -219,7 +306,7 @@ export function exportPrint(config: ExportConfig) {
     </tbody>
   </table>
   <div class="footer">
-    <p>Laporan ini digenerate otomatis oleh SIMPATIK</p>
+    <p>Laporan ini digenerate otomatis oleh ${appName}</p>
   </div>
   <script>window.onload = function() { window.print(); }</script>
 </body>
