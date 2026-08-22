@@ -87,6 +87,27 @@ export function fetchAppSettings() {
   _settingsFetched = true
   fetch('/api/settings')
     .then((r) => r.ok ? r.json() : null)
-    .then((data) => { if (data) useAppStore.getState().setAppSettings(data) })
+    .then((data) => {
+      if (data) {
+        useAppStore.getState().setAppSettings(data)
+        // Dynamically update browser title & favicon
+        if (typeof document !== 'undefined') {
+          const title = data.appName || 'SIMPATIK'
+          const subtitle = data.institutionName ? ` - ${data.institutionName}` : ''
+          document.title = `${title}${subtitle}`
+
+          // Update favicon if logoUrl is set
+          if (data.logoUrl) {
+            let link = document.querySelector("link[rel~='icon']") as HTMLLinkElement | null
+            if (!link) {
+              link = document.createElement('link')
+              link.rel = 'icon'
+              document.head.appendChild(link)
+            }
+            link.href = data.logoUrl
+          }
+        }
+      }
+    })
     .catch(() => { _settingsFetched = false })
 }

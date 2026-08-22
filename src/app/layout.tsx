@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
+import { db } from "@/lib/db";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -13,10 +14,27 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: "SIMPATIK - Sistem Informasi Manajemen ATK",
-  description: "Sistem Informasi Manajemen Alat Tulis Kantor",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  try {
+    const settings = await db.appSetting.findFirst()
+    const appName = settings?.appName || "SIMPATIK"
+    const institutionName = settings?.institutionName
+    const title = institutionName ? `${appName} - ${institutionName}` : appName
+    return {
+      title,
+      description: institutionName || `Sistem Informasi Manajemen ATK`,
+      icons: {
+        icon: settings?.logoUrl || "/favicon.svg",
+      },
+    }
+  } catch {
+    return {
+      title: "SIMPATIK",
+      description: "Sistem Informasi Manajemen Alat Tulis Kantor",
+      icons: { icon: "/favicon.svg" },
+    }
+  }
+}
 
 export default function RootLayout({
   children,
